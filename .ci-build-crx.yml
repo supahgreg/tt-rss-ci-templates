@@ -1,7 +1,7 @@
 variables:
   CRX_SRC_DIR: src
 
-.build-crx: &build-crx
+.build-crx:
   image: ${CI_DOCKER_IMAGE}
   stage: build
   rules:
