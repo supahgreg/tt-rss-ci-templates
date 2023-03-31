@@ -1,0 +1,20 @@
+variables:
+  CRX_SRC_DIR: src
+
+.build-crx: &build-crx
+  image: ${CI_DOCKER_IMAGE}
+  stage: build
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - npm install
+    - npx eslint
+    - npx crx3 -p "${CRX_PEM}" -o "${CI_JOB_NAME}.crx" "${CRX_SRC_DIR}"
+    - mkdir -p ~/.ssh &&
+        cp ${CRX_DEPLOY_SSH_KEY} ~/.ssh/id_ed25519 &&
+        chmod 0600 ~/.ssh/id_ed25519
+    - scp -oStrictHostKeyChecking=no *.crx ${CRX_DEPLOY_HOST}:crx/
+    - scp -oStrictHostKeyChecking=no ${CRX_PEM} ${CRX_DEPLOY_HOST}:pem/
+  artifacts:
+    paths:
+      - ${CI_PROJECT_DIR}/**/*.crx
