@@ -32,6 +32,22 @@ variables:
   script:
     - php81 -d memory_limit=-1 ./vendor/bin/phpstan --memory-limit=2G
 
+.phpstan-tt-rss-plugin:
+  image:
+    name: ${CI_TTRSS_IMAGE}
+    pull_policy: always
+  rules:
+    - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web"
+      changes:
+        - '**/*.php'
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH
+      when: manual
+  script:
+    - cd /src/tt-rss
+    - ln -sf ${CI_PROJECT_DIR} plugins/${CI_PROJECT_NAME}
+    - php81 ./vendor/bin/phpstan analyze plugins/${CI_PROJECT_NAME}
+
 .phpunit:
   image:
     name: ${CI_DOCKER_IMAGE}
