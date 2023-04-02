@@ -1,0 +1,32 @@
+.eslint:
+  image:
+    name: ${CI_DOCKER_IMAGE}
+  stage: lint
+  rules:
+    - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web"
+      changes:
+        - '**/*.js'
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH
+      when: manual
+      allow_failure: true
+  script:
+    - npm install
+    - npx eslint js plugins
+
+.phpstan:
+  image:
+    name: ${CI_DOCKER_IMAGE}
+  needs:
+    - phpunit
+  stage: lint
+  rules:
+    - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web"
+      changes:
+        - '**/*.php'
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH
+      when: manual
+      allow_failure: true
+  script:
+    - php81 -d memory_limit=-1 ./vendor/bin/phpstan --memory-limit=2G
