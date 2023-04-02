@@ -1,6 +1,10 @@
 variables:
   CRX_SRC_DIR: src
 
+stages:
+  - build
+  - deploy
+
 .build-crx:
   image: ${CI_DOCKER_IMAGE}
   stage: build
@@ -18,3 +22,16 @@ variables:
   artifacts:
     paths:
       - ${CI_PROJECT_DIR}/**/*.crx
+
+deploy:
+  image: ${CI_DOCKER_IMAGE}
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CRX_DEPLOY_SSH_KEY != ""
+      when: manual
+  script:
+    - mkdir -p ~/.ssh &&
+        cp ${CRX_DEPLOY_SSH_KEY} ~/.ssh/id_ed25519 &&
+        chmod 0600 ~/.ssh/id_ed25519
+    - scp -oStrictHostKeyChecking=no *.crx ${CRX_DEPLOY_HOST}:crx/
+    - scp -oStrictHostKeyChecking=no ${CRX_PEM} ${CRX_DEPLOY_HOST}:pem/
