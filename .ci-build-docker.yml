@@ -12,8 +12,8 @@
       when: manual
   before_script:
       - docker login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD} ${CI_REGISTRY}
-      - docker login -u ${DOCKER_HUB_USER}  -p ${DOCKER_HUB_TOKEN}
-
+      - >
+        [ ! -z ${DOCKER_HUB_USER} ]  && docker login -u ${DOCKER_HUB_USER}  -p ${DOCKER_HUB_TOKEN}
       - docker run --privileged --rm registry.fakecake.org/docker.io/tonistiigi/binfmt --install all
       - docker buildx create --name mp-builder --driver docker-container --bootstrap --use
 
