@@ -1,4 +1,4 @@
-.build-docker-image:
+.build-docker-kaniko:
   image:
     name: ${CI_KANIKO_IMAGE}
     entrypoint: [""] # kaniko doesn't have /bin/sh
