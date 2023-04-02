@@ -36,6 +36,7 @@ variables:
   image:
     name: ${CI_TTRSS_IMAGE}
     pull_policy: always
+  stage: lint
   rules:
     - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web"
       changes:
