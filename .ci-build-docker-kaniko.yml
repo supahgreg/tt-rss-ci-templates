@@ -1,0 +1,11 @@
+.build-docker-image:
+  image:
+    name: ${CI_KANIKO_IMAGE}
+    entrypoint: [""] # kaniko doesn't have /bin/sh
+  stage: build
+  script:
+    - /kaniko/executor
+        --context "${BUILD_CONTEXT}"
+        --dockerfile "${BUILD_CONTEXT}/Dockerfile"
+        --destination "${CI_REGISTRY}/cthulhoo/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
+        --destination "${CI_REGISTRY}/cthulhoo/${NAME}:${VERSION}"
