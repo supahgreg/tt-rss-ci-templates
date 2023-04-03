@@ -17,6 +17,7 @@
       - docker run --privileged --rm registry.fakecake.org/docker.io/tonistiigi/binfmt --install all
       - docker buildx create --name mp-builder --driver docker-container --bootstrap --use
   script:
+      - |
         if [ ! -z ${DOCKER_HUB_USER} ]; then
           export BUILD_TAGS="${BUILD_TAGS} --tag cthulhoo/${CI_JOB_NAME}:${CI_COMMIT_SHORT_SHA}
             --tag cthulhoo/${CI_JOB_NAME}:latest"
