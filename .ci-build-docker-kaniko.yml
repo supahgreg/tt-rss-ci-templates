@@ -9,4 +9,9 @@
         --dockerfile "${BUILD_CONTEXT}/Dockerfile"
         --destination "${CI_REGISTRY}/cthulhoo/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
         --destination "${CI_REGISTRY}/cthulhoo/${NAME}:${VERSION}"
+        --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
+        --label "org.opencontainers.image.url=$CI_PROJECT_URL"
+        --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
+        --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
+        --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
         ${BUILD_ARGS}
