@@ -6,7 +6,7 @@ variables:
     name: ${CI_DOCKER_IMAGE}
   stage: lint
   rules:
-    - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web"
+    - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web" && $CI_REGISTRY != null
       changes:
         - '**/*.js'
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
@@ -22,7 +22,7 @@ variables:
     name: ${CI_DOCKER_IMAGE}
   stage: lint
   rules:
-    - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web"
+    - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web" && $CI_REGISTRY != null
       changes:
         - '**/*.php'
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
@@ -38,7 +38,7 @@ variables:
     pull_policy: always
   stage: lint
   rules:
-    - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web"
+    - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web" && $CI_REGISTRY != null
       changes:
         - '**/*.php'
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
@@ -54,7 +54,7 @@ variables:
     name: ${CI_DOCKER_IMAGE}
   stage: lint
   rules:
-    - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web"
+    - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web" && $CI_REGISTRY != null
       changes:
         - '**/*.php'
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
