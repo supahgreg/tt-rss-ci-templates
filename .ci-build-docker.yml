@@ -32,7 +32,7 @@ variables:
             --tag cthulhoo/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}
             --tag cthulhoo/${IMAGE_NAME}:latest"
         fi
-      - docker buildx build
+      - echo docker buildx build
           --push
           --platform linux/amd64,linux/arm64,linux/arm/v7
           --tag ${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}
