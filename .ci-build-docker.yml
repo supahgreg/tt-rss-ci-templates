@@ -6,7 +6,7 @@ variables:
     --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
     --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
 
-.build-master:
+.build-default:
   image:
     name: ${CI_DOCKER_IMAGE}
   stage: build
@@ -43,6 +43,9 @@ variables:
           --cache-to type=inline
           $BUILD_TAGS
           ${BUILD_CONTEXT}
+
+.build-master:
+  extends: .build-default
 
 .build-branch:
   image:
