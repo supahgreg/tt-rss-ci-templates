@@ -54,7 +54,7 @@ variables:
         - '**/*.php'
         - '**/*.js'
         - '.docker/**/*'
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null
       when: manual
   before_script: *shared_before_script
   script:
