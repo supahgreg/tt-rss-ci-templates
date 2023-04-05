@@ -49,12 +49,12 @@ variables:
     name: ${CI_DOCKER_IMAGE}
   stage: build
   rules:
-    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE != "web" && $CI_REGISTRY_USER != null
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE != "web" && $CI_COMMIT_REF_PROTECTED
       changes:
         - '**/*.php'
         - '**/*.js'
         - '.docker/**/*'
-    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED
       when: manual
   before_script: *shared_before_script
   script:
