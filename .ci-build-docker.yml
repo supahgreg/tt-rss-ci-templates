@@ -1,6 +1,5 @@
 variables:
-  IMAGE_LABELS: |
-    --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
+  IMAGE_LABELS: --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
     --label "org.opencontainers.image.url=$CI_PROJECT_URL"
     --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
     --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
@@ -28,7 +27,7 @@ variables:
         if [ ! -z ${DOCKER_HUB_USER} ]; then
           docker login -u ${DOCKER_HUB_USER}  -p ${DOCKER_HUB_TOKEN}
 
-          export BUILD_TAGS="${BUILD_TAGS} \
+          export BUILD_TAGS="${BUILD_TAGS}
             --tag cthulhoo/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}
             --tag cthulhoo/${IMAGE_NAME}:latest"
         fi
@@ -65,7 +64,7 @@ variables:
         if [ ! -z ${DOCKER_HUB_USER} ]; then
           docker login -u ${DOCKER_HUB_USER}  -p ${DOCKER_HUB_TOKEN}
 
-          export BUILD_TAGS="${BUILD_TAGS} \
+          export BUILD_TAGS="${BUILD_TAGS}
             --tag cthulhoo/${IMAGE_NAME}:${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}
             --tag cthulhoo/${IMAGE_NAME}:${CI_COMMIT_BRANCH}"
         fi
