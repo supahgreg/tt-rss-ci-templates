@@ -74,9 +74,7 @@ variables:
           --platform linux/amd64,linux/arm64,linux/arm/v7
           --tag ${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}
           --tag ${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_BRANCH}
-          ${IMAGE_LABELS}
           --build-context app-src=.
           --cache-from type=registry,ref=${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_BRANCH}
           --cache-to type=inline
-          $BUILD_TAGS
           ${BUILD_CONTEXT}
