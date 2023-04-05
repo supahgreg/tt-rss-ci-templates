@@ -1,10 +1,3 @@
-variables:
-  IMAGE_LABELS: --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
-    --label "org.opencontainers.image.url=$CI_PROJECT_URL"
-    --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
-    --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
-    --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
-
 .build-default:
   image:
     name: ${CI_DOCKER_IMAGE}
@@ -36,7 +29,11 @@ variables:
           --platform linux/amd64,linux/arm64,linux/arm/v7
           --tag ${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}
           --tag ${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:latest
-          ${IMAGE_LABELS}
+          --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
+          --label "org.opencontainers.image.url=$CI_PROJECT_URL"
+          --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
+          --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
+          --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
           --build-context app-src=.
           --cache-from type=registry,ref=${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:latest
           --cache-to type=inline
@@ -73,7 +70,11 @@ variables:
           --platform linux/amd64,linux/arm64,linux/arm/v7
           --tag ${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}
           --tag ${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_BRANCH}
-          ${IMAGE_LABELS}
+          --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
+          --label "org.opencontainers.image.url=$CI_PROJECT_URL"
+          --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
+          --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
+          --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
           --build-context app-src=.
           --cache-from type=registry,ref=${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_BRANCH}
           --cache-to type=inline
