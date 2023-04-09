@@ -58,6 +58,8 @@
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null
       when: manual
   before_script: *shared_before_script
+  tags:
+    - docker-buildx
   script:
       - |
         if [ ! -z ${DOCKER_HUB_USER} ]; then
