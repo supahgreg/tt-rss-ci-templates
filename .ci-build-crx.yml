@@ -28,5 +28,5 @@ deploy:
     - mkdir -p ~/.ssh &&
         cp ${CRX_DEPLOY_SSH_KEY} ~/.ssh/id_ed25519 &&
         chmod 0600 ~/.ssh/id_ed25519
-    - scp -oStrictHostKeyChecking=no *.crx ${CRX_DEPLOY_HOST}:crx/
-    - scp -oStrictHostKeyChecking=no ${CRX_PEM} ${CRX_DEPLOY_HOST}:pem/
+    - scp -oStrictHostKeyChecking=no "${CI_JOB_NAME}.crx" ${CRX_DEPLOY_HOST}:crx/${CI_JOB_NAME}.crx
+    - scp -oStrictHostKeyChecking=no ${CRX_PEM} ${CRX_DEPLOY_HOST}:pem/${CI_JOB_NAME}.pem
