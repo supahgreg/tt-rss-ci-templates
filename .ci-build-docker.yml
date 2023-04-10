@@ -43,7 +43,7 @@
           --build-arg CI_COMMIT_BRANCH=${CI_COMMIT_BRANCH}
           --build-arg CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA}
           --build-arg CI_COMMIT_TIMESTAMP=${CI_COMMIT_TIMESTAMP}
-          --build-arg CI_COMMIT_SHA=${$CI_COMMIT_SHA}
+          --build-arg CI_COMMIT_SHA=${CI_COMMIT_SHA}
           --build-arg BUILD_TIMESTAMP=${BUILD_TIMESTAMP}
           $BUILD_TAGS
           ${BUILD_CONTEXT}
@@ -91,7 +91,7 @@
           --build-arg CI_COMMIT_BRANCH=${CI_COMMIT_BRANCH}
           --build-arg CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA}
           --build-arg CI_COMMIT_TIMESTAMP=${CI_COMMIT_TIMESTAMP}
-          --build-arg CI_COMMIT_SHA=${$CI_COMMIT_SHA}
+          --build-arg CI_COMMIT_SHA=${CI_COMMIT_SHA}
           --build-arg BUILD_TIMESTAMP=${BUILD_TIMESTAMP}
           $BUILD_TAGS
           ${BUILD_CONTEXT}
