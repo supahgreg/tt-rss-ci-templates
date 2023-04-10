@@ -15,6 +15,7 @@
     - docker run --privileged --rm registry.fakecake.org/docker.io/tonistiigi/binfmt --install all
     - docker buildx create --name mp-builder --driver docker-container --bootstrap --use
     - docker login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD} ${CI_REGISTRY}
+    - BUILD_TIMESTAMP=$(date -d $(echo ${CI_COMMIT_TIMESTAMP} | cut -b 1-10) +%y.%m)
   tags:
     - docker-buildx
   script:
@@ -39,6 +40,10 @@
           --build-context app-src=.
           --cache-from type=registry,ref=${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:latest
           --cache-to type=inline
+          --build-arg CI_COMMIT_BRANCH=${CI_COMMIT_BRANCH}
+          --build-arg CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA}
+          --build-arg CI_COMMIT_TIMESTAMP=${CI_COMMIT_TIMESTAMP}
+          --build-arg BUILD_TIMESTAMP=${BUILD_TIMESTAMP}
           $BUILD_TAGS
           ${BUILD_CONTEXT}
 
@@ -82,5 +87,9 @@
           --build-context app-src=.
           --cache-from type=registry,ref=${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_BRANCH}
           --cache-to type=inline
+          --build-arg CI_COMMIT_BRANCH=${CI_COMMIT_BRANCH}
+          --build-arg CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA}
+          --build-arg CI_COMMIT_TIMESTAMP=${CI_COMMIT_TIMESTAMP}
+          --build-arg BUILD_TIMESTAMP=${BUILD_TIMESTAMP}
           $BUILD_TAGS
           ${BUILD_CONTEXT}
