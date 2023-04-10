@@ -37,6 +37,8 @@
           --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
           --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
           --build-context app-src=.
+          --cache-from type=registry,ref=${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:latest
+          --cache-to type=inline
           --build-arg CI_COMMIT_BRANCH=${CI_COMMIT_BRANCH}
           --build-arg CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA}
           --build-arg CI_COMMIT_TIMESTAMP=${CI_COMMIT_TIMESTAMP}
@@ -82,6 +84,8 @@
           --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
           --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
           --build-context app-src=.
+          --cache-from type=registry,ref=${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_BRANCH}
+          --cache-to type=inline
           --build-arg CI_COMMIT_BRANCH=${CI_COMMIT_BRANCH}
           --build-arg CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA}
           --build-arg CI_COMMIT_TIMESTAMP=${CI_COMMIT_TIMESTAMP}
