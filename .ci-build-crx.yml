@@ -23,6 +23,7 @@ deploy:
   stage: deploy
   rules:
     - if: $CI_COMMIT_BRANCH && $CRX_DEPLOY_SSH_KEY != null
+    - if: $CRX_DEPLOY_SSH_KEY != null
       when: manual
   script:
     - mkdir -p ~/.ssh &&
