@@ -46,5 +46,5 @@ release-apk:
     tag_name: '$CI_COMMIT_SHORT_SHA'
     assets:
       links:
-        - name: "Android APK"
+        - name: "$APK_NAME"
           url: "https://${CI_SERVER_HOST}/${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}/-/jobs/$JOB_ID/artifacts/raw/$APK_NAME"
