@@ -22,6 +22,7 @@ build-apk:
         -PFDROID_KEY_PASSWORD=${FDROID_KEY_PASSWORD}
   after_script:
     - find ${CI_PROJECT_DIR} -type f -name '*.apk' -exec cp {} ${CI_PROJECT_DIR} \;
+    - echo "APK_NAME=$(ls *.apk | head -1)" >> job.env
     - echo "JOB_ID=$CI_JOB_ID" >> job.env
   artifacts:
     reports:
@@ -36,7 +37,7 @@ release-apk:
     - job: build-apk
       artifacts: true
   script:
-    - echo $JOB_ID
+    - echo $JOB_ID / $APK_NAME
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   release:
@@ -46,4 +47,4 @@ release-apk:
     assets:
       links:
         - name: "Android APK"
-          url: "https://${CI_SERVER_HOST}/${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}/-/jobs/$JOB_ID/artifacts/browse"
+          url: "https://${CI_SERVER_HOST}/${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}/-/jobs/$JOB_ID/artifacts/raw/$APK_NAME"
