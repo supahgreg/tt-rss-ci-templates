@@ -9,7 +9,7 @@ build-apk:
   image: ${CI_ANDROID_IMAGE}
   stage: build
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $FDROID_STORE_PASSWORD != null
   before_script:
     - >
       [ -d $ANDROID_HOME ] || exit 1
@@ -39,7 +39,7 @@ release-apk:
   script:
     - echo $JOB_ID / $APK_NAME
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $FDROID_STORE_PASSWORD != null
   release:
     name: 'Release for commit $CI_COMMIT_SHORT_SHA'
     description: '$CI_COMMIT_MESSAGE'
