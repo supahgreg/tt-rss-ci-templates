@@ -5,6 +5,22 @@ stages:
   - build
   - deploy
 
+build-debug-apk:
+  image: ${CI_ANDROID_IMAGE}
+  stage: build
+  rules:
+    - if: $FDROID_STORE_PASSWORD == null
+  before_script:
+    - >
+      [ -d $ANDROID_HOME ] || exit 1
+  script:
+    - bash ./gradlew --no-daemon assembleDebug
+    - find ${CI_PROJECT_DIR} -type f -name '*.apk' -exec cp {} ${CI_PROJECT_DIR} \;
+    - echo "APK_NAME=$(ls *.apk | head -1)" >> job.env
+  artifacts:
+    paths:
+      - ${CI_PROJECT_DIR}/*.apk
+
 build-apk:
   image: ${CI_ANDROID_IMAGE}
   stage: build
