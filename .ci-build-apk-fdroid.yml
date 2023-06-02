@@ -1,8 +1,10 @@
 variables:
   ANDROID_HOME: /toolcache/android-sdk
+  APK_UPDATES_PATH: apk-updates
 
 stages:
   - build
+  - deploy
   - deploy
 
 build-debug-apk:
@@ -16,12 +18,11 @@ build-debug-apk:
   script:
     - bash ./gradlew --no-daemon assembleDebug
     - find ${CI_PROJECT_DIR} -type f -name '*.apk' -exec cp {} ${CI_PROJECT_DIR} \;
-    - echo "APK_NAME=$(ls *.apk | head -1)" >> job.env
   artifacts:
     paths:
       - ${CI_PROJECT_DIR}/*.apk
 
-build-apk:
+build-signed-apk:
   image: ${CI_ANDROID_IMAGE}
   stage: build
   rules:
@@ -29,6 +30,11 @@ build-apk:
   before_script:
     - >
       [ -d $ANDROID_HOME ] || exit 1
+    - export GRADLE_USER_HOME=`pwd`/.gradle
+  cache:
+    paths:
+     - .gradle/wrapper
+     - .gradle/caches
   script:
     - base64 -d < ${FDROID_KEYSTORE} > /fdroid.jks
     - bash ./gradlew --no-daemon assembleFdroid
@@ -38,29 +44,56 @@ build-apk:
         -PFDROID_KEY_PASSWORD=${FDROID_KEY_PASSWORD}
   after_script:
     - find ${CI_PROJECT_DIR} -type f -name '*.apk' -exec cp {} ${CI_PROJECT_DIR} \;
-    - echo "APK_NAME=$(ls *.apk | head -1)" >> job.env
+    - APK_NAME=$(ls *.apk | head -1)
+    - echo apk name $APK_NAME
+    - echo "APK_NAME=$APK_NAME" >> job.env
     - echo "JOB_ID=$CI_JOB_ID" >> job.env
+    - aapt dump badging $APK_NAME | egrep '^package:' | tr ' ' '\n' | grep = | while read P; do echo AAPT_$P; done | tr -d "'" >> job.env
   artifacts:
     reports:
       dotenv: job.env
     paths:
       - ${CI_PROJECT_DIR}/*.apk
 
-release-apk:
+create-release:
   image: ${CI_RELEASE_IMAGE}
   stage: deploy
   needs:
-    - job: build-apk
+    - job: build-signed-apk
       artifacts: true
   script:
-    - echo $JOB_ID / $APK_NAME
+    - echo $JOB_ID - $APK_NAME - $AAPT_versionName
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $FDROID_STORE_PASSWORD != null
   release:
-    name: 'Release for commit $CI_COMMIT_SHORT_SHA'
+    name: 'Release for commit $CI_COMMIT_SHORT_SHA ($AAPT_versionName, version code $AAPT_versionCode)'
     description: '$CI_COMMIT_MESSAGE'
     tag_name: '$CI_COMMIT_SHORT_SHA'
     assets:
       links:
         - name: "$APK_NAME"
           url: "https://${CI_SERVER_HOST}/${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}/-/jobs/$JOB_ID/artifacts/raw/$APK_NAME"
+
+publish-version-info:
+  image: ${CI_ANDROID_IMAGE}
+  stage: deploy
+  needs:
+    - job: build-signed-apk
+      artifacts: true
+    - job: create-release
+  script:
+    - mkdir -p ~/.ssh && cp ${APK_DEPLOY_SSH_KEY} ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+    - |
+      tee $AAPT_name.json << EOF
+      {
+        "latestVersion": "$AAPT_versionName",
+        "latestVersionCode": $AAPT_versionCode,
+        "releaseNotes": "Release for commit $CI_COMMIT_SHORT_SHA ($AAPT_versionName, version code $AAPT_versionCode)",
+        "apk": "https://${CI_SERVER_HOST}/${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}/-/jobs/$JOB_ID/artifacts/raw/$APK_NAME",
+        "url": "https://${CI_SERVER_HOST}/${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}/-/releases"
+      }
+      EOF
+    - |
+      scp -oStrictHostKeyChecking=no $AAPT_name.json ${APK_DEPLOY_HOST}:${APK_UPDATES_PATH}/$AAPT_name.json
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $FDROID_STORE_PASSWORD != null && $APK_DEPLOY_HOST != null && $APK_DEPLOY_SSH_KEY != null
