@@ -30,7 +30,7 @@ build-signed-apk:
   image: ${CI_ANDROID_IMAGE}
   stage: build
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $FDROID_STORE_PASSWORD != null
+    - if: $FDROID_STORE_PASSWORD != null
   before_script:
     - >
       [ -d $ANDROID_HOME ] || exit 1
