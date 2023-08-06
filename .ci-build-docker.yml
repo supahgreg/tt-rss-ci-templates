@@ -65,7 +65,7 @@
   tags:
     - docker-buildx
   script:
-      - IMAGE_BRANCH=$(echo ${CI_COMMIT_BRANCH} | sed -e 's#/#-#/g')
+      - IMAGE_BRANCH=$(echo ${CI_COMMIT_BRANCH} | sed -e 's#/#-#g')
       - |
         if [ ! -z ${DOCKER_HUB_USER} ]; then
           docker login -u ${DOCKER_HUB_USER}  -p ${DOCKER_HUB_TOKEN}
