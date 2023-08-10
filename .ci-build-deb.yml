@@ -1,0 +1,35 @@
+stages:
+  - build
+  - deploy
+
+.build-deb:
+  image: ${CI_DEBIAN_IMAGE}
+  stage: build
+  script:
+    - echo y | mk-build-deps -i
+    - rm -vf -- *build-deps*deb
+    - fakeroot debian/rules binary
+    - mv ../*.deb .
+  cache:
+    key: objs
+    paths:
+      - objs/
+  artifacts:
+    name: "package"
+    paths:
+      - "*.deb"
+
+.deploy-deb:
+  stage: deploy
+  image: ${IMAGE_INFRA}
+  when: manual
+  script:
+    - |
+      for pkg in *.deb; do
+        echo uploading $pkg to ${NEXUS_HOST} repo ${NEXUS_APT_REPO}...
+
+        curl --user "${NEXUS_USER}:${NEXUS_PASSWORD}" \
+          --data-binary @$pkg \
+          -H "Content-Type: multipart/form-data"
+          "https://${NEXUS_HOST}/repository/${NEXUS_APT_REPO}/"
+      done
