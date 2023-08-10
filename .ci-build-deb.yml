@@ -21,7 +21,7 @@ stages:
 
 .deploy-deb:
   stage: deploy
-  image: ${IMAGE_INFRA}
+  image: ${CI_DOCKER_IMAGE}
   when: manual
   script:
     - |
