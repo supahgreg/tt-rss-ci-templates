@@ -31,5 +31,5 @@ stages:
         curl --user "${NEXUS_USER}:${NEXUS_PASSWORD}" \
           --data-binary @$pkg \
           -H "Content-Type: multipart/form-data" \
-          "{NEXUS_HOST}/repository/${NEXUS_APT_REPO}/"
+          "${NEXUS_HOST}/repository/${NEXUS_APT_REPO}/"
       done
