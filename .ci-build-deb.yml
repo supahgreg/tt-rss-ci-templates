@@ -5,6 +5,7 @@ stages:
 .build-deb:
   image: ${CI_DEBIAN_IMAGE}
   stage: build
+  when: manual
   script:
     - echo y | mk-build-deps -i
     - rm -vf -- *build-deps*deb
