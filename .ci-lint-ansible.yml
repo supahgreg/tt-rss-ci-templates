@@ -1,0 +1,30 @@
+variables:
+  ANSIBLE_CONFIG: ansible.cfg
+  ANSIBLE_FORCE_COLOR: 'True'
+  ANSIBLE_HOST_KEY_CHECKING: 'False'
+  PY_COLORS: 'True'
+
+stages:
+  - lint
+
+ansible:lint:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+    - if: $CI_COMMIT_BRANCH
+      when: manual
+  stage: lint
+  allow_failure: true
+  image: ${CI_DOCKER_IMAGE}
+  script:
+    - \[ -e requirements.yml \] && ansible-galaxy install -fr requirements.yml
+    - ansible-lint --offline playbooks
+
+yaml:lint:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+  stage: validate
+  image: ${CI_DOCKER_IMAGE}
+  script:
+    - yamllint .
