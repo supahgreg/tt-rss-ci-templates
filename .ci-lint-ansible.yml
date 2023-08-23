@@ -24,7 +24,7 @@ yaml:lint:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
-  stage: validate
+  stage: lint
   image: ${CI_DOCKER_IMAGE}
   script:
     - yamllint .
