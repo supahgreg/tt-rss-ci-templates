@@ -47,7 +47,7 @@ variables:
   script:
     - cd /src/tt-rss
     - ln -sf ${CI_PROJECT_DIR} plugins/${CI_PROJECT_NAME}
-    - php82 ./vendor/bin/phpstan analyze plugins/${CI_PROJECT_NAME}
+    - php82 -d memory_limit=-1 ./vendor/bin/phpstan --memory-limit=2G analyze plugins/${CI_PROJECT_NAME}
 
 .phpunit:
   image:
