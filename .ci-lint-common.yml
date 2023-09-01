@@ -29,6 +29,9 @@ variables:
     - if: $CI_COMMIT_BRANCH
       when: manual
       allow_failure: true
+  cache:
+    paths:
+     - ${CI_PROJECT_DIR}/.phpstan-tmp
   script:
     - php81 -d memory_limit=-1 ./vendor/bin/phpstan --memory-limit=2G
 
