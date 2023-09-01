@@ -6,6 +6,8 @@
   script:
     - /kaniko/executor
         --compressed-caching=false
+        --use-new-run
+        --cleanup
         --context "${BUILD_CONTEXT}"
         --dockerfile "${BUILD_CONTEXT}/Dockerfile"
         --destination "${CI_REGISTRY}/cthulhoo/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
