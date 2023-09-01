@@ -1,5 +1,4 @@
 variables:
-  ANDROID_HOME: /toolcache/android-sdk
   APK_UPDATES_PATH: apk-updates
   GRADLE_USER_HOME: ${CI_PROJECT_DIR}/.gradle
 
