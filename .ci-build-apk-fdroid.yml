@@ -54,6 +54,7 @@ build-signed-apk:
     - echo "APK_NAME=$APK_NAME" >> job.env
     - echo "JOB_ID=$CI_JOB_ID" >> job.env
     - aapt dump badging $APK_NAME | egrep '^package:' | tr ' ' '\n' | grep = | while read P; do echo AAPT_$P; done | tr -d "'" >> job.env
+    - cat job.env
   artifacts:
     reports:
       dotenv: job.env
