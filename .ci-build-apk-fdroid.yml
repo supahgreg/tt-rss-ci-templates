@@ -24,8 +24,6 @@ build-debug-apk:
   artifacts:
     paths:
       - ${CI_PROJECT_DIR}/*.apk
-  tags:
-    - android
 
 build-signed-apk:
   image: ${CI_ANDROID_IMAGE}
@@ -60,8 +58,6 @@ build-signed-apk:
       dotenv: job.env
     paths:
       - ${CI_PROJECT_DIR}/*.apk
-  tags:
-    - android
 
 create-release:
   image: ${CI_RELEASE_IMAGE}
