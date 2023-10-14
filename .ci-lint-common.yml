@@ -37,7 +37,7 @@ variables:
 
 .phpstan-tt-rss-plugin:
   image:
-    name: ${CI_TTRSS_IMAGE}
+    name: ${TTRSS_IMAGE}
     pull_policy: always
   stage: lint
   rules:
