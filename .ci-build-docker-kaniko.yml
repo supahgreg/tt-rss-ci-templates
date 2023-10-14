@@ -9,6 +9,9 @@
     - /kaniko/executor
         --compressed-caching=false
         --use-new-run
+        --cache=true
+        --cache-copy-layers=true
+        --cache-ttl=24h
         --cleanup
         --context "${BUILD_CONTEXT}"
         --dockerfile "${BUILD_CONTEXT}/Dockerfile"
