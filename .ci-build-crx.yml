@@ -6,7 +6,7 @@ stages:
   - deploy
 
 .build-crx:
-  image: ${CI_DOCKER_IMAGE}
+  image: ${NODEJS_IMAGE}
   stage: build
   rules:
     - if: $CI_COMMIT_BRANCH && $CRX_PEM != null
@@ -19,7 +19,7 @@ stages:
       - ${CI_PROJECT_DIR}/**/*.crx
 
 deploy:
-  image: ${CI_DOCKER_IMAGE}
+  image: ${INFRA_IMAGE}
   stage: deploy
   rules:
     - if: $CI_COMMIT_BRANCH && $CRX_DEPLOY_SSH_KEY != null

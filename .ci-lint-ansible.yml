@@ -8,6 +8,7 @@ stages:
   - lint
 
 ansible:lint:
+  image: ${INFRA_IMAGE}
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       when: manual
@@ -15,16 +16,15 @@ ansible:lint:
       when: manual
   stage: lint
   allow_failure: true
-  image: ${CI_DOCKER_IMAGE}
   script:
     - \[ -e requirements.yml \] && ansible-galaxy install -fr requirements.yml
     - ansible-lint --offline playbooks
 
 yaml:lint:
+  image: ${INFRA_IMAGE}
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
   stage: lint
-  image: ${CI_DOCKER_IMAGE}
   script:
     - yamllint .

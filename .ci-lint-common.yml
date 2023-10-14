@@ -3,7 +3,7 @@ variables:
 
 .eslint:
   image:
-    name: ${CI_DOCKER_IMAGE}
+    name: ${NODEJS_IMAGE}
   stage: lint
   rules:
     - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web"
@@ -19,7 +19,7 @@ variables:
 
 .phpstan:
   image:
-    name: ${CI_DOCKER_IMAGE}
+    name: ${PHP_IMAGE}
   stage: lint
   rules:
     - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web"
@@ -33,7 +33,7 @@ variables:
     paths:
      - ${CI_PROJECT_DIR}/.phpstan-tmp
   script:
-    - php81 -d memory_limit=-1 ./vendor/bin/phpstan --memory-limit=2G
+    - php82 -d memory_limit=-1 ./vendor/bin/phpstan --memory-limit=2G
 
 .phpstan-tt-rss-plugin:
   image:
@@ -54,7 +54,7 @@ variables:
 
 .phpunit:
   image:
-    name: ${CI_DOCKER_IMAGE}
+    name: ${PHP_IMAGE}
   stage: lint
   rules:
     - if: $CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "web"
@@ -65,4 +65,4 @@ variables:
       when: manual
       allow_failure: true
   script:
-    - php81 ./vendor/bin/phpunit
+    - php82 ./vendor/bin/phpunit

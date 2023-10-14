@@ -3,7 +3,7 @@ stages:
   - deploy
 
 .build-deb:
-  image: ${CI_DEBIAN_IMAGE}
+  image: ${PKBUILD_DEBIAN_IMAGE}
   stage: build
   when: manual
   script:
@@ -22,7 +22,7 @@ stages:
 
 .deploy-deb:
   stage: deploy
-  image: ${CI_DOCKER_IMAGE}
+  image: ${INFRA_IMAGE}
   when: manual
   script:
     - |

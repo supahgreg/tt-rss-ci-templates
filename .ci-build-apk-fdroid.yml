@@ -60,7 +60,7 @@ build-signed-apk:
       - ${CI_PROJECT_DIR}/*.apk
 
 create-release:
-  image: ${CI_RELEASE_IMAGE}
+  image: ${RELEASE_IMAGE}
   stage: deploy
   needs:
     - job: build-signed-apk

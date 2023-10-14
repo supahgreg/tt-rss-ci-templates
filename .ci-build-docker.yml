@@ -1,6 +1,6 @@
 .build-default:
   image:
-    name: ${CI_DOCKER_BUILDX_IMAGE}
+    name: ${BUILDX_IMAGE}
   stage: build
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE != "web" && $CI_REGISTRY_USER != null
@@ -51,7 +51,7 @@
 
 .build-branch:
   image:
-    name: ${CI_DOCKER_BUILDX_IMAGE}
+    name: ${BUILDX_IMAGE}
   stage: build
   rules:
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE != "web" && $CI_REGISTRY_USER != null
