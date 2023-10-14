@@ -3,6 +3,8 @@
     name: ${CI_KANIKO_IMAGE}
     entrypoint: [""] # kaniko doesn't have /bin/sh
   stage: build
+  variables:
+    REGISTRY_PROJECT: cthulhoo
   script:
     - /kaniko/executor
         --compressed-caching=false
@@ -10,8 +12,8 @@
         --cleanup
         --context "${BUILD_CONTEXT}"
         --dockerfile "${BUILD_CONTEXT}/Dockerfile"
-        --destination "${CI_REGISTRY}/cthulhoo/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
-        --destination "${CI_REGISTRY}/cthulhoo/${NAME}:${VERSION}"
+        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
+        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}"
         --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
         --label "org.opencontainers.image.url=$CI_PROJECT_URL"
         --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
