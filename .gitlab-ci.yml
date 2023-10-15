@@ -2,4 +2,3 @@ include:
   - project: 'ci/ci-templates'
     file: '.ci-lint-template.yml'
     ref: master
-

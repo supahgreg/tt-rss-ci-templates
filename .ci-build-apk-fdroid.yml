@@ -16,8 +16,8 @@ build-debug-apk:
       [ -d $ANDROID_HOME ] || exit 1
   cache:
     paths:
-     - ${CI_PROJECT_DIR}/.gradle/wrapper
-     - ${CI_PROJECT_DIR}/.gradle/caches
+      - ${CI_PROJECT_DIR}/.gradle/wrapper
+      - ${CI_PROJECT_DIR}/.gradle/caches
   script:
     - bash ./gradlew --no-daemon assembleDebug
     - find ${CI_PROJECT_DIR} -type f -name '*.apk' -exec cp {} ${CI_PROJECT_DIR} \;
@@ -36,8 +36,8 @@ build-signed-apk:
     - export GRADLE_USER_HOME=`pwd`/.gradle
   cache:
     paths:
-     - ${CI_PROJECT_DIR}/.gradle/wrapper
-     - ${CI_PROJECT_DIR}/.gradle/caches
+      - ${CI_PROJECT_DIR}/.gradle/wrapper
+      - ${CI_PROJECT_DIR}/.gradle/caches
   script:
     - base64 -d < ${FDROID_KEYSTORE} > /fdroid.jks
     - bash ./gradlew --no-daemon assembleFdroid

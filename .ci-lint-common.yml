@@ -31,7 +31,7 @@ variables:
       allow_failure: true
   cache:
     paths:
-     - ${CI_PROJECT_DIR}/.phpstan-tmp
+      - ${CI_PROJECT_DIR}/.phpstan-tmp
   script:
     - php82 -d memory_limit=-1 ./vendor/bin/phpstan --memory-limit=2G
 
