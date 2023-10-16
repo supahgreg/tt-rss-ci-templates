@@ -7,7 +7,7 @@ stages:
   - deploy
 
 build-debug-apk:
-  image: ${CI_ANDROID_IMAGE}
+  image: ${ANDROID_IMAGE}
   stage: build
   rules:
     - if: $FDROID_STORE_PASSWORD == null
@@ -26,7 +26,7 @@ build-debug-apk:
       - ${CI_PROJECT_DIR}/*.apk
 
 build-signed-apk:
-  image: ${CI_ANDROID_IMAGE}
+  image: ${ANDROID_IMAGE}
   stage: build
   rules:
     - if: $FDROID_STORE_PASSWORD != null
@@ -79,7 +79,7 @@ create-release:
           url: "https://${CI_SERVER_HOST}/${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}/-/jobs/$JOB_ID/artifacts/raw/$APK_NAME"
 
 publish-version-info:
-  image: ${CI_ANDROID_IMAGE}
+  image: ${ANDROID_IMAGE}
   stage: deploy
   needs:
     - job: build-signed-apk
