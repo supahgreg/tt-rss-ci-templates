@@ -52,19 +52,19 @@
         CI_REGISTRY_USER=${DOCKER_HUB_USER}
         CI_REGISTRY_PASSWORD=${DOCKER_HUB_PASSWORD}
 
-        /kaniko/executor
-          --compressed-caching=false
-          --use-new-run
-          --cleanup
-          --context "${BUILD_CONTEXT}"
-          --dockerfile "${DOCKERFILE}"
-          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${CI_COMMIT_SHORT_SHA}"
-          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:latest"
-          --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
-          --label "org.opencontainers.image.url=$CI_PROJECT_URL"
-          --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
-          --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
-          --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
+        /kaniko/executor \
+          --compressed-caching=false \
+          --use-new-run \
+          --cleanup \
+          --context "${BUILD_CONTEXT}" \
+          --dockerfile "${DOCKERFILE}" \
+          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${CI_COMMIT_SHORT_SHA}" \
+          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:latest" \
+          --label "org.opencontainers.image.title=$CI_PROJECT_TITLE" \
+          --label "org.opencontainers.image.url=$CI_PROJECT_URL" \
+          --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT" \
+          --label "org.opencontainers.image.revision=$CI_COMMIT_SHA" \
+          --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME" \
       fi
 
 .build-branch:
@@ -93,17 +93,17 @@
         CI_REGISTRY_USER=${DOCKER_HUB_USER}
         CI_REGISTRY_PASSWORD=${DOCKER_HUB_PASSWORD}
 
-        echo /kaniko/executor
-          --compressed-caching=false
-          --use-new-run
-          --cleanup
-          --context "${BUILD_CONTEXT}"
-          --dockerfile "${DOCKERFILE}"
-          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}"
-          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}"
-          --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
-          --label "org.opencontainers.image.url=$CI_PROJECT_URL"
-          --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
-          --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
+        /kaniko/executor \
+          --compressed-caching=false \
+          --use-new-run \
+          --cleanup \
+          --context "${BUILD_CONTEXT}" \
+          --dockerfile "${DOCKERFILE}" \
+          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}" \
+          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}" \
+          --label "org.opencontainers.image.title=$CI_PROJECT_TITLE" \
+          --label "org.opencontainers.image.url=$CI_PROJECT_URL" \
+          --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT" \
+          --label "org.opencontainers.image.revision=$CI_COMMIT_SHA" \
           --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
       fi
