@@ -25,6 +25,9 @@
   image:
     name: ${KANIKO_IMAGE}
     entrypoint: [""] # kaniko doesn't have /bin/sh
+  variables:
+    BUILD_CONTEXT: ${CI_PROJECT_DIR}
+    DOCKERFILE: ${BUILD_CONTEXT}/Dockerfile
   stage: build
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null
@@ -35,7 +38,7 @@
         --use-new-run
         --cleanup
         --context "${BUILD_CONTEXT}"
-        --dockerfile "${BUILD_CONTEXT}/Dockerfile"
+        --dockerfile "${DOCKERFILE}"
         --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${CI_COMMIT_SHORT_SHA}"
         --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:latest"
         --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
@@ -54,7 +57,7 @@
           --use-new-run
           --cleanup
           --context "${BUILD_CONTEXT}"
-          --dockerfile "${BUILD_CONTEXT}/Dockerfile"
+          --dockerfile "${DOCKERFILE}"
           --destination "cthulhoo/${IMAGE_NAME}-kaniko:${CI_COMMIT_SHORT_SHA}"
           --destination "cthulhoo/${IMAGE_NAME}-kaniko:latest"
           --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
@@ -65,10 +68,7 @@
       fi
 
 .build-branch:
-  image:
-    name: ${KANIKO_IMAGE}
-    entrypoint: [""] # kaniko doesn't have /bin/sh
-  stage: build
+  extends: .build-master
   rules:
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null
   script:
@@ -79,7 +79,7 @@
         --use-new-run
         --cleanup
         --context "${BUILD_CONTEXT}"
-        --dockerfile "${BUILD_CONTEXT}/Dockerfile"
+        --dockerfile "${DOCKERFILE}"
         --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}"
         --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}"
         --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
@@ -98,7 +98,7 @@
           --use-new-run
           --cleanup
           --context "${BUILD_CONTEXT}"
-          --dockerfile "${BUILD_CONTEXT}/Dockerfile"
+          --dockerfile "${DOCKERFILE}"
           --destination "cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}"
           --destination "cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}"
           --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
