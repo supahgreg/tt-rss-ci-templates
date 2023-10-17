@@ -37,8 +37,8 @@
     - |
       if [ ! -z ${DOCKER_HUB_USER} ]; then
         export DOCKER_HUB_TAGS="
-          --destination cthulhoo/${IMAGE_NAME}-kaniko:${CI_COMMIT_SHORT_SHA}
-          --destination cthulhoo/${IMAGE_NAME}-kaniko:latest"
+          --destination cthulhoo/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}
+          --destination cthulhoo/${IMAGE_NAME}:latest"
         mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json
       fi
     - /kaniko/executor
@@ -48,8 +48,8 @@
         --cache
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
-        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${CI_COMMIT_SHORT_SHA}"
-        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:latest"
+        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
+        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:latest"
         --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
         --label "org.opencontainers.image.url=$CI_PROJECT_URL"
         --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
@@ -68,8 +68,8 @@
     - |
       if [ ! -z ${DOCKER_HUB_USER} ]; then
         export DOCKER_HUB_TAGS="
-          --destination cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}
-          --destination cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}"
+          --destination cthulhoo/${IMAGE_NAME}:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}
+          --destination cthulhoo/${IMAGE_NAME}:${IMAGE_BRANCH}"
         mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json
       fi
     - /kaniko/executor
@@ -79,8 +79,8 @@
         --cache
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
-        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}"
-        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}"
+        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}"
+        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${IMAGE_BRANCH}"
         --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
         --label "org.opencontainers.image.url=$CI_PROJECT_URL"
         --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
