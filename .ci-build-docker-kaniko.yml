@@ -5,6 +5,8 @@
   stage: build
   variables:
     REGISTRY_PROJECT: cthulhoo
+    BUILD_CONTEXT: ${CI_PROJECT_DIR}
+    DOCKERFILE: ${BUILD_CONTEXT}/Dockerfile
   script:
     - /kaniko/executor
         --compressed-caching=false
@@ -12,7 +14,7 @@
         --cleanup
         --cache
         --context "${BUILD_CONTEXT}"
-        --dockerfile "${BUILD_CONTEXT}/Dockerfile"
+        --dockerfile "${DOCKERFILE}"
         --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
         --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}"
         --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
