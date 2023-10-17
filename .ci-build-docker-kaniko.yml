@@ -44,6 +44,7 @@
         --compressed-caching=false
         --use-new-run
         --cleanup
+        --cache
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
         --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${CI_COMMIT_SHORT_SHA}"
@@ -74,6 +75,7 @@
         --compressed-caching=false
         --use-new-run
         --cleanup
+        --cache
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
         --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}"
