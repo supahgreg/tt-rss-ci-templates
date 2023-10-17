@@ -10,6 +10,7 @@
         --compressed-caching=false
         --use-new-run
         --cleanup
+        --cache
         --context "${BUILD_CONTEXT}"
         --dockerfile "${BUILD_CONTEXT}/Dockerfile"
         --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
