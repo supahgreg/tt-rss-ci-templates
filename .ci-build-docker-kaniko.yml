@@ -39,7 +39,7 @@
         export DOCKER_HUB_TAGS="
           --destination cthulhoo/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}
           --destination cthulhoo/${IMAGE_NAME}:latest"
-        mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json
+        mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json >/dev/null 2>&1
       fi
     - /kaniko/executor
         --compressed-caching=false
@@ -70,7 +70,7 @@
         export DOCKER_HUB_TAGS="
           --destination cthulhoo/${IMAGE_NAME}:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}
           --destination cthulhoo/${IMAGE_NAME}:${IMAGE_BRANCH}"
-        mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json
+        mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json >/dev/null 2>&1
       fi
     - /kaniko/executor
         --compressed-caching=false
