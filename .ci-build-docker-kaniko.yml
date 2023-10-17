@@ -48,7 +48,7 @@
         --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
     - |
       if [ ! -z ${DOCKER_HUB_USER} ]; then
-        CI_REGISTRY=hub.docker.com
+        CI_REGISTRY=docker.io
         CI_REGISTRY_USER=${DOCKER_HUB_USER}
         CI_REGISTRY_PASSWORD=${DOCKER_HUB_PASSWORD}
 
@@ -58,8 +58,8 @@
           --cleanup
           --context "${BUILD_CONTEXT}"
           --dockerfile "${DOCKERFILE}"
-          --destination "cthulhoo/${IMAGE_NAME}-kaniko:${CI_COMMIT_SHORT_SHA}"
-          --destination "cthulhoo/${IMAGE_NAME}-kaniko:latest"
+          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${CI_COMMIT_SHORT_SHA}"
+          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:latest"
           --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
           --label "org.opencontainers.image.url=$CI_PROJECT_URL"
           --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
@@ -89,7 +89,7 @@
         --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
     - |
       if [ ! -z ${DOCKER_HUB_USER} ]; then
-        CI_REGISTRY=hub.docker.com
+        CI_REGISTRY=docker.io
         CI_REGISTRY_USER=${DOCKER_HUB_USER}
         CI_REGISTRY_PASSWORD=${DOCKER_HUB_PASSWORD}
 
@@ -99,8 +99,8 @@
           --cleanup
           --context "${BUILD_CONTEXT}"
           --dockerfile "${DOCKERFILE}"
-          --destination "cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}"
-          --destination "cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}"
+          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}"
+          --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}-kaniko:${IMAGE_BRANCH}"
           --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
           --label "org.opencontainers.image.url=$CI_PROJECT_URL"
           --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
