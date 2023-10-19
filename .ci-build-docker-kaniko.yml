@@ -5,15 +5,15 @@ variables:
     --use-new-run
     --cleanup
     --cache
-    --label org.opencontainers.image.title="$CI_PROJECT_TITLE"
-    --label org.opencontainers.image.url="$CI_PROJECT_URL"
-    --label org.opencontainers.image.created="$CI_JOB_STARTED_AT"
-    --label org.opencontainers.image.revision="$CI_COMMIT_SHA"
-    --label org.opencontainers.image.version="$CI_COMMIT_REF_NAME"
-    --build-arg CI_COMMIT_BRANCH="${CI_COMMIT_BRANCH}"
-    --build-arg CI_COMMIT_SHORT_SHA="${CI_COMMIT_SHORT_SHA}"
-    --build-arg CI_COMMIT_TIMESTAMP="${CI_COMMIT_TIMESTAMP}"
-    --build-arg CI_COMMIT_SHA="${CI_COMMIT_SHA}"
+    --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
+    --label "org.opencontainers.image.url=$CI_PROJECT_URL"
+    --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
+    --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
+    --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
+    --build-arg CI_COMMIT_BRANCH=${CI_COMMIT_BRANCH}
+    --build-arg CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA}
+    --build-arg CI_COMMIT_TIMESTAMP=${CI_COMMIT_TIMESTAMP}
+    --build-arg CI_COMMIT_SHA=${CI_COMMIT_SHA}
 
 .build-docker-kaniko:
   image:
