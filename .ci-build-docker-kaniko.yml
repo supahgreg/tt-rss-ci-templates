@@ -1,6 +1,6 @@
 variables:
   REGISTRY_PROJECT: cthulhoo
-  COMMON_BUILD_ARGS: |
+  COMMON_BUILD_ARGS: >
     --compressed-caching=false
     --use-new-run
     --cleanup
