@@ -1,27 +1,35 @@
+variables:
+  REGISTRY_PROJECT: cthulhoo
+  COMMON_BUILD_ARGS: |
+    --compressed-caching=false
+    --use-new-run
+    --cleanup
+    --cache
+    --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
+    --label "org.opencontainers.image.url=$CI_PROJECT_URL"
+    --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
+    --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
+    --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
+    --build-arg CI_COMMIT_BRANCH=${CI_COMMIT_BRANCH}
+    --build-arg CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA}
+    --build-arg CI_COMMIT_TIMESTAMP=${CI_COMMIT_TIMESTAMP}
+    --build-arg CI_COMMIT_SHA=${CI_COMMIT_SHA}
+
 .build-docker-kaniko:
   image:
     name: ${KANIKO_IMAGE}
     entrypoint: [""] # kaniko doesn't have /bin/sh
   stage: build
   variables:
-    REGISTRY_PROJECT: cthulhoo
     BUILD_CONTEXT: ${CI_PROJECT_DIR}
     DOCKERFILE: ${BUILD_CONTEXT}/Dockerfile
   script:
     - /kaniko/executor
-        --compressed-caching=false
-        --use-new-run
-        --cleanup
-        --cache
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
         --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
         --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}"
-        --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
-        --label "org.opencontainers.image.url=$CI_PROJECT_URL"
-        --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
-        --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
-        --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
+        ${COMMON_BUILD_ARGS}
         ${BUILD_ARGS}
 
 .build-master:
@@ -38,27 +46,19 @@
     - IMAGE_NAME=$(echo ${CI_JOB_NAME} | sed -e 's/:.*//')
     - |
       if [ ! -z ${DOCKER_HUB_USER} ]; then
-        export DOCKER_HUB_TAGS="
+        export DOCKER_HUB_ARGS="
           --destination cthulhoo/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}
           --destination cthulhoo/${IMAGE_NAME}:latest"
         mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json >/dev/null 2>&1
       fi
     - /kaniko/executor
-        --compressed-caching=false
-        --use-new-run
-        --cleanup
-        --cache
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
-        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
-        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:latest"
-        --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
-        --label "org.opencontainers.image.url=$CI_PROJECT_URL"
-        --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
-        --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
-        --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
-        $DOCKER_HUB_TAGS
-        ${BUILD_TAGS}
+        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
+        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:latest"
+        ${COMMON_BUILD_ARGS}
+        $DOCKER_HUB_ARGS
+        ${BUILD_ARGS}
 
 .build-branch:
   extends: .build-master
@@ -69,24 +69,16 @@
     - IMAGE_BRANCH=$(echo ${CI_COMMIT_BRANCH} | sed -e 's#/#-#g')
     - |
       if [ ! -z ${DOCKER_HUB_USER} ]; then
-        export DOCKER_HUB_TAGS="
+        export DOCKER_HUB_ARGS="
           --destination cthulhoo/${IMAGE_NAME}:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}
           --destination cthulhoo/${IMAGE_NAME}:${IMAGE_BRANCH}"
         mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json >/dev/null 2>&1
       fi
     - /kaniko/executor
-        --compressed-caching=false
-        --use-new-run
-        --cleanup
-        --cache
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
-        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}"
-        --destination "${CI_REGISTRY}/cthulhoo/${IMAGE_NAME}:${IMAGE_BRANCH}"
-        --label "org.opencontainers.image.title=$CI_PROJECT_TITLE"
-        --label "org.opencontainers.image.url=$CI_PROJECT_URL"
-        --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
-        --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
-        --label "org.opencontainers.image.version=$CI_COMMIT_REF_NAME"
-        $DOCKER_HUB_TAGS
-        ${BUILD_TAGS}
+        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}"
+        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${IMAGE_BRANCH}"
+        ${COMMON_BUILD_ARGS}
+        $DOCKER_HUB_ARGS
+        ${BUILD_ARGS}
