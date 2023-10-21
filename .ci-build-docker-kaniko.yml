@@ -34,13 +34,10 @@ variables:
         ${BUILD_ARGS}
 
 .build-master:
-  image:
-    name: ${KANIKO_IMAGE}
-    entrypoint: [""] # kaniko doesn't have /bin/sh
+  extends: .build-docker-kaniko
   variables:
     BUILD_CONTEXT: ${CI_PROJECT_DIR}
     DOCKERFILE: ${BUILD_CONTEXT}/Dockerfile
-  stage: build
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null
   script:
@@ -80,6 +77,29 @@ variables:
         --dockerfile "${DOCKERFILE}"
         --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}"
         --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${IMAGE_BRANCH}"
+        ${COMMON_BUILD_ARGS}
+        $DOCKER_HUB_ARGS
+        ${BUILD_ARGS}
+
+.build-master-commit-only:
+  extends: .build-docker-kaniko
+  variables:
+    BUILD_CONTEXT: ${CI_PROJECT_DIR}
+    DOCKERFILE: ${BUILD_CONTEXT}/Dockerfile
+  stage: build
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null
+  script:
+    - IMAGE_NAME=$(echo ${CI_JOB_NAME} | sed -e 's/:.*//')
+    - |
+      if [ ! -z ${DOCKER_HUB_USER} ]; then
+        export DOCKER_HUB_ARGS="--destination cthulhoo/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
+        mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json >/dev/null 2>&1
+      fi
+    - /kaniko/executor
+        --context "${BUILD_CONTEXT}"
+        --dockerfile "${DOCKERFILE}"
+        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
         ${COMMON_BUILD_ARGS}
         $DOCKER_HUB_ARGS
         ${BUILD_ARGS}
