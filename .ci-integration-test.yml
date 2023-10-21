@@ -4,5 +4,5 @@
   script:
     - git clone ${TEST_HELM_REPO} chart
     - cd chart
-    - helm upgrade --atomic --install ${TEST_HELM_APP}-${CI_COMMIT_SHORT_SHA} . --set imageTag=${CI_COMMIT_SHORT_SHA}
-    - helm uninstall ${TEST_HELM_APP}-${CI_COMMIT_SHORT_SHA}
+    - helm upgrade --atomic --install ${CI_PROJECT_NAME}-${CI_COMMIT_SHORT_SHA} . --set imageTag=${CI_COMMIT_SHORT_SHA}
+    - helm uninstall ${CI_PROJECT_NAME}-${CI_COMMIT_SHORT_SHA}
