@@ -6,3 +6,13 @@
     - helm upgrade --atomic --install ${CI_PROJECT_NAME}-${CI_COMMIT_SHORT_SHA} chart --set imageTag=${CI_COMMIT_SHORT_SHA}
   after_script:
     - helm uninstall ${CI_PROJECT_NAME}-${CI_COMMIT_SHORT_SHA}
+
+.integration-test:branch:
+  image: ${HELM_IMAGE}
+  stage: test
+  before_script:
+    - IMAGE_BRANCH=$(echo ${CI_COMMIT_BRANCH} | sed -e 's#/#-#g')
+    - git clone ${TEST_HELM_REPO} chart
+    - helm upgrade --atomic --install ${CI_PROJECT_NAME}-${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA} chart --set imageTag=${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}
+  after_script:
+    - helm uninstall ${CI_PROJECT_NAME}-${IMAGE_BRANCH}-${CI_COMMIT_SHORT_SHA}
