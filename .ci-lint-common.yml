@@ -1,5 +1,6 @@
 variables:
   ESLINT_PATHS: js
+  PHPUNIT_ARGS: ""
 
 .eslint:
   image:
@@ -65,4 +66,4 @@ variables:
       when: manual
       allow_failure: true
   script:
-    - php82 ./vendor/bin/phpunit
+    - php82 ./vendor/bin/phpunit ${PHPUNIT_ARGS}
