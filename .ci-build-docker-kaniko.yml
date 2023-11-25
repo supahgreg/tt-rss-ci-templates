@@ -1,5 +1,5 @@
 variables:
-  REGISTRY_PROJECT: infra
+  REGISTRY_PROJECT: undefined
   PROXY_REGISTRY: registry.fakecake.org/docker.io/
   COMMON_BUILD_ARGS: >
     --compressed-caching=false
