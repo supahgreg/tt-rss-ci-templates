@@ -1,5 +1,5 @@
 variables:
-  REGISTRY_PROJECT: cthulhoo
+  REGISTRY_PROJECT: infra
   PROXY_REGISTRY: registry.fakecake.org/docker.io/
   COMMON_BUILD_ARGS: >
     --compressed-caching=false
