@@ -1,6 +1,7 @@
 variables:
   ESLINT_PATHS: js
   PHPUNIT_ARGS: ""
+  ESLINT_CODE_QUALITY_REPORT: gl-codequality.json
 
 .eslint:
   image:
