@@ -16,7 +16,11 @@ variables:
       allow_failure: true
   script:
     - npm install
-    - npx eslint ${ESLINT_PATHS}
+    - npm install eslint eslint-formatter-gitlab
+    - npx eslint ${ESLINT_PATHS} --format gitlab .
+  artifacts:
+    reports:
+      codequality: gl-codequality.json
 
 .phpstan:
   image:
