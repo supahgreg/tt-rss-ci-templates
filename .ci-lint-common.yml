@@ -66,4 +66,4 @@ variables:
       when: manual
       allow_failure: true
   script:
-    - php82 ./vendor/bin/phpunit ${PHPUNIT_ARGS}
+    - php82 ./vendor/bin/phpunit ${PHPUNIT_ARGS} --do-not-cache-result --log-junit phpunit-report.xml --coverage-cobertura phpunit-coverage.xml --coverage-text --colors=never
