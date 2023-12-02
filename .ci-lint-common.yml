@@ -80,7 +80,6 @@ variables:
       when: manual
       allow_failure: true
   script:
-    - apk add php82-pecl-xdebug
     - |
       cat > /etc/php82/conf.d/50_xdebug.ini << EOF
       zend_extension=xdebug.so
