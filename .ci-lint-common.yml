@@ -18,7 +18,7 @@ variables:
   script:
     - npm install
     - npm install eslint eslint-formatter-gitlab
-    - npx eslint ${ESLINT_PATHS} --format gitlab .
+    - npx eslint --format gitlab ${ESLINT_PATHS}
   artifacts:
     when: always
     reports:
