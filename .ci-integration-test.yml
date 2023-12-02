@@ -2,7 +2,7 @@
   image: ${HELM_IMAGE}
   stage: test
   rules:
-    - if: $CI_REGISTRY_USER != null
+    - if: $CI_COMMIT_BRANCH && $CI_REGISTRY_USER != null
   before_script:
     - git clone ${TEST_HELM_REPO} chart
     - helm upgrade --atomic --install ${CI_PROJECT_NAME}-${CI_COMMIT_SHORT_SHA} chart --set imageTag=${CI_COMMIT_SHORT_SHA}
