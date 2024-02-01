@@ -1,0 +1,11 @@
+variables:
+  HELM_CHART: "undefined"
+  HELM_RELEASE: "undefined"
+  HELM_VALUES: "undefined"
+  HELM_ARGS: ""
+
+.deploy-helm-chart:
+  stage: publish
+  image: ${HELM_IMAGE}
+  script:
+    - helm upgrade --atomic --install ${HELM_RELEASE} ${HELM_CHART} --values ${HELM_VALUES} ${HELM_ARGS}
