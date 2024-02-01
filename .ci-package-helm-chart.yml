@@ -1,5 +1,5 @@
 variables:
-  REGISTRY_PROJECT: infra
+  REGISTRY_PROJECT: infra/helm-charts
 
 package-and-push-chart:
   image: ${HELM_IMAGE}
