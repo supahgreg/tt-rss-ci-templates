@@ -16,6 +16,7 @@ variables:
     - git config user.name "${COMMITTER_NAME}"
     - git config user.email "${COMMITTER_EMAIL}"
     - yq -ei '.imageTag = "'${CI_COMMIT_SHORT_SHA}'"' ${CHART_VALUES}
+    - git diff
     - git diff --quiet || exit 0
     - git add .
     - git commit -m "update image tag to ${CI_COMMIT_SHORT_SHA}"
