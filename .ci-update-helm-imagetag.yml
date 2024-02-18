@@ -1,5 +1,5 @@
 variables:
-  CHART_REPO: gitlab.fakecake.org/git/helm-charts/the-epube.git
+  CHART_REPO: undefined
   ACCESS_TOKEN: undefined
   COMMITTER_EMAIL: noreply@example.com
   COMMITTER_NAME: Gitlab CI
