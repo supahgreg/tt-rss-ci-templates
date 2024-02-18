@@ -1,0 +1,21 @@
+variables:
+  CHART_REPO: gitlab.fakecake.org/git/helm-charts/the-epube.git
+  ACCESS_TOKEN: undefined
+  COMMITTER_EMAIL: noreply@example.com
+  COMMITTER_NAME: Gitlab CI
+
+.update-helm-imagetag:
+  image: ${INFRA_IMAGE}
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $DEMO_HELM_TOKEN != null
+  stage: publish
+  script:
+    - git clone https://token:${ACCESS_TOKEN}@${CHART_REPO} chart
+    - cd chart
+    - git config user.name "${COMMITTER_NAME}"
+    - git config user.email "${COMMITTER_EMAIL}"
+    - yq -ei '.imageTag = "'${CI_COMMIT_SHORT_SHA}'"' values-demo.yaml
+    - git diff --quiet || exit 0
+    - git add .
+    - git commit -m "update image tag to ${CI_COMMIT_SHORT_SHA}"
+    - git push origin master
