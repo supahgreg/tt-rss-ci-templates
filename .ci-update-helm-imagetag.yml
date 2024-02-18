@@ -1,5 +1,6 @@
 variables:
   CHART_REPO: undefined
+  CHART_VALUES: undefined
   ACCESS_TOKEN: undefined
   COMMITTER_EMAIL: noreply@example.com
   COMMITTER_NAME: Gitlab CI
@@ -14,7 +15,7 @@ variables:
     - cd chart
     - git config user.name "${COMMITTER_NAME}"
     - git config user.email "${COMMITTER_EMAIL}"
-    - yq -ei '.imageTag = "'${CI_COMMIT_SHORT_SHA}'"' values-demo.yaml
+    - yq -ei '.imageTag = "'${CI_COMMIT_SHORT_SHA}'"' ${HELM_VALUES}
     - git diff --quiet || exit 0
     - git add .
     - git commit -m "update image tag to ${CI_COMMIT_SHORT_SHA}"
