@@ -1,7 +1,7 @@
 variables:
   REGISTRY_PROJECT: infra/helm-charts
 
-package-and-push-chart:
+.package-and-push-chart:
   image: ${HELM_IMAGE}
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null && $HELM_PUSH_ENABLED
