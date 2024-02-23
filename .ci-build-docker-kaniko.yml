@@ -28,7 +28,10 @@ variables:
     BUILD_CONTEXT: ${CI_PROJECT_DIR}
     DOCKERFILE: ${BUILD_CONTEXT}/Dockerfile
   script:
-    - CI_REGISTRY_USER=${REGISTRY_USER} CI_REGISTRY_PASSWORD=${REGISTRY_PASSWORD} /kaniko/executor
+    - export CI_REGISTRY_USER=${REGISTRY_USER}
+    - export CI_REGISTRY_PASSWORD=${REGISTRY_PASSWORD}
+    - env
+    - /kaniko/executor
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
         --destination "${REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
