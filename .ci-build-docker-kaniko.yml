@@ -28,7 +28,7 @@ variables:
     BUILD_CONTEXT: ${CI_PROJECT_DIR}
     DOCKERFILE: ${BUILD_CONTEXT}/Dockerfile
   script:
-    - /kaniko/executor
+    - CI_REGISTRY_USER=${REGISTRY_USER} CI_REGISTRY_PASSWORD=${REGISTRY_PASSWORD} /kaniko/executor
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
         --destination "${REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
@@ -52,7 +52,7 @@ variables:
           --destination cthulhoo/${IMAGE_NAME}:latest"
         mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json >/dev/null 2>&1
       fi
-    - /kaniko/executor
+    - CI_REGISTRY_USER=${REGISTRY_USER} CI_REGISTRY_PASSWORD=${REGISTRY_PASSWORD} /kaniko/executor
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
         --destination "${REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
@@ -75,7 +75,7 @@ variables:
           --destination cthulhoo/${IMAGE_NAME}:${IMAGE_BRANCH}"
         mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json >/dev/null 2>&1
       fi
-    - /kaniko/executor
+    - CI_REGISTRY_USER=${REGISTRY_USER} CI_REGISTRY_PASSWORD=${REGISTRY_PASSWORD} /kaniko/executor
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
         --destination "${REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
@@ -99,7 +99,7 @@ variables:
         export DOCKER_HUB_ARGS="--destination cthulhoo/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
         mkdir -p /kaniko/.docker && cp ${KANIKO_CONFIG_JSON} /kaniko/.docker/config.json >/dev/null 2>&1
       fi
-    - /kaniko/executor
+    - CI_REGISTRY_USER=${REGISTRY_USER} CI_REGISTRY_PASSWORD=${REGISTRY_PASSWORD} /kaniko/executor
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
         --destination "${REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
