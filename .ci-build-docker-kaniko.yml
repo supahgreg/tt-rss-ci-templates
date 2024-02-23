@@ -1,6 +1,9 @@
 variables:
   REGISTRY_PROJECT: undefined
   PROXY_REGISTRY: registry.fakecake.org/docker.io/
+  REGISTRY: ${CI_REGISTRY}
+  REGISTRY_USER: ${CI_REGISTRY_USER}
+  REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
   COMMON_BUILD_ARGS: >
     --compressed-caching=false
     --use-new-run
@@ -28,8 +31,8 @@ variables:
     - /kaniko/executor
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
-        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
-        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}"
+        --destination "${REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
+        --destination "${REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}"
         ${COMMON_BUILD_ARGS}
         ${BUILD_ARGS}
 
@@ -39,7 +42,7 @@ variables:
     BUILD_CONTEXT: ${CI_PROJECT_DIR}
     DOCKERFILE: ${BUILD_CONTEXT}/Dockerfile
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $REGISTRY_USER != null
   script:
     - IMAGE_NAME=$(echo ${CI_JOB_NAME} | sed -e 's/:.*//')
     - |
@@ -52,8 +55,8 @@ variables:
     - /kaniko/executor
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
-        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
-        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:latest"
+        --destination "${REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
+        --destination "${REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:latest"
         ${COMMON_BUILD_ARGS}
         $DOCKER_HUB_ARGS
         ${BUILD_ARGS}
@@ -61,7 +64,7 @@ variables:
 .build-branch:
   extends: .build-master
   rules:
-    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $REGISTRY_USER != null
   script:
     - IMAGE_NAME=$(echo ${CI_JOB_NAME} | sed -e 's/:.*//')
     - IMAGE_BRANCH=$(echo ${CI_COMMIT_BRANCH} | sed -e 's#/#-#g')
@@ -75,8 +78,8 @@ variables:
     - /kaniko/executor
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
-        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
-        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${IMAGE_BRANCH}"
+        --destination "${REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
+        --destination "${REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${IMAGE_BRANCH}"
         ${COMMON_BUILD_ARGS}
         $DOCKER_HUB_ARGS
         ${BUILD_ARGS}
@@ -88,7 +91,7 @@ variables:
     DOCKERFILE: ${BUILD_CONTEXT}/Dockerfile
   stage: build
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $REGISTRY_USER != null
   script:
     - IMAGE_NAME=$(echo ${CI_JOB_NAME} | sed -e 's/:.*//')
     - |
@@ -99,7 +102,7 @@ variables:
     - /kaniko/executor
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
-        --destination "${CI_REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
+        --destination "${REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
         ${COMMON_BUILD_ARGS}
         $DOCKER_HUB_ARGS
         ${BUILD_ARGS}
