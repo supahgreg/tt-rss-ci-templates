@@ -1,11 +1,14 @@
 variables:
-  REGISTRY_PROJECT: infra/helm-charts
+  HELM_REGISTRY_PROJECT: infra/helm-charts
+  HELM_REGISTRY: ${CI_REGISTRY}
+  HELM_REGISTRY_USER: ${CI_REGISTRY_USER}
+  HELM_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
 
 package-and-push-chart:
   image: ${HELM_IMAGE}
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null && $HELM_PUSH_ENABLED
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $HELM_REGISTRY_USER != null && $HELM_PUSH_ENABLED
   script:
-    - helm registry login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD} ${CI_REGISTRY}
+    - helm registry login -u ${HELM_REGISTRY_USER} -p ${HELM_REGISTRY_PASSWORD} ${HELM_REGISTRY}
     - helm package .
-    - helm push *.tgz oci://${CI_REGISTRY}/${REGISTRY_PROJECT}
+    - helm push *.tgz oci://${HELM_REGISTRY}/${HELM_REGISTRY_PROJECT}
