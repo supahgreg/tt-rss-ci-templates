@@ -34,6 +34,7 @@ variables:
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
         --destination "${REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}-${CI_COMMIT_SHORT_SHA}"
+        --destination "${REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${CI_COMMIT_SHORT_SHA}"
         --destination "${REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${VERSION}"
         ${COMMON_BUILD_ARGS}
         ${BUILD_ARGS}
