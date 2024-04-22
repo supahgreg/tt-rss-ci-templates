@@ -14,11 +14,8 @@ ansible:lint:
       aud: https://gitlab.fakecake.org
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      when: manual
     - if: $CI_COMMIT_BRANCH
-      when: manual
   stage: lint
-  allow_failure: true
   script:
     - export VAULT_TOKEN="$(vault write -field=token auth/${VAULT_ROLE}/login role=${VAULT_ROLE} jwt=$VAULT_ID_TOKEN)"
     - vault kv get -field=ansible_vault secret/${VAULT_ROLE} > vault_password_file
