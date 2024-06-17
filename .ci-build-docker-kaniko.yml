@@ -1,9 +1,9 @@
 variables:
   REGISTRY_PROJECT: undefined
   PROXY_REGISTRY: registry.fakecake.org/docker.io/
-  REGISTRY: ${CI_REGISTRY}
-  REGISTRY_USER: ${CI_REGISTRY_USER}
-  REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
+  REGISTRY: undefined
+  REGISTRY_USER: undefined
+  REGISTRY_PASSWORD: undefined
   COMMON_BUILD_ARGS: >
     --compressed-caching=false
     --use-new-run
