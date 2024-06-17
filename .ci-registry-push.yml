@@ -26,10 +26,20 @@ variables:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:latest"
 
+.crane-image-registry-push-master-gitlab:
+  extends: .crane-image-registry-push-master
+  variables:
+    CRANE_REGISTRY: ${CI_REGISTRY}
+    CRANE_REGISTRY_PROJECT: ${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}
+    CRANE_REGISTRY_USER: ${CI_REGISTRY_USER}
+    CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null && $CI_REGISTRY_PASSWORD != null
+
 .crane-image-registry-push-master-docker-hub:
   extends: .crane-image-registry-push-master
   variables:
-    REGISTRY: docker.io
+    CRANE_REGISTRY: docker.io
     CRANE_REGISTRY_PROJECT: ${DOCKER_HUB_PROJECT}
     CRANE_REGISTRY_USER: ${DOCKER_HUB_USER}
     CRANE_REGISTRY_PASSWORD: ${DOCKER_HUB_TOKEN}
@@ -43,10 +53,20 @@ variables:
   script:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
 
+.crane-image-registry-push-master-commit-only-gitlab:
+  extends: .crane-image-registry-push-master-commit-only
+  variables:
+    CRANE_REGISTRY: ${CI_REGISTRY}
+    CRANE_REGISTRY_PROJECT: ${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}
+    CRANE_REGISTRY_USER: ${CI_REGISTRY_USER}
+    CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null && $CI_REGISTRY_PASSWORD != null
+
 .crane-image-registry-push-master-commit-only-docker-hub:
   extends: .crane-image-registry-push-master-commit-only
   variables:
-    REGISTRY: docker.io
+    CRANE_REGISTRY: docker.io
     CRANE_REGISTRY_PROJECT: ${DOCKER_HUB_PROJECT}
     CRANE_REGISTRY_USER: ${DOCKER_HUB_USER}
     CRANE_REGISTRY_PASSWORD: ${DOCKER_HUB_TOKEN}
@@ -61,10 +81,20 @@ variables:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${IMAGE_BRANCH}"
 
+.crane-image-registry-push-branch-gitlab:
+  extends: .crane-image-registry-push-branch
+  variables:
+    CRANE_REGISTRY: ${CI_REGISTRY}
+    CRANE_REGISTRY_PROJECT: ${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}
+    CRANE_REGISTRY_USER: ${CI_REGISTRY_USER}
+    CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null && $CI_REGISTRY_PASSWORD != null && $CI_COMMIT_REF_PROTECTED == "true"
+
 .crane-image-registry-push-branch-docker-hub:
   extends: .crane-image-registry-push-branch
   variables:
-    REGISTRY: docker.io
+    CRANE_REGISTRY: docker.io
     CRANE_REGISTRY_PROJECT: ${DOCKER_HUB_PROJECT}
     CRANE_REGISTRY_USER: ${DOCKER_HUB_USER}
     CRANE_REGISTRY_PASSWORD: ${DOCKER_HUB_TOKEN}
