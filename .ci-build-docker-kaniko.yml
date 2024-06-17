@@ -7,8 +7,6 @@ variables:
   COMMON_BUILD_ARGS: >
     --compressed-caching=false
     --use-new-run
-    --cleanup
-    --cache
     --label "org.opencontainers.image.url=$CI_PROJECT_URL"
     --label "org.opencontainers.image.created=$CI_JOB_STARTED_AT"
     --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
@@ -34,6 +32,8 @@ variables:
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"$REGISTRY\":{\"auth\":\"$(echo -n ${REGISTRY_USER}:${REGISTRY_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
     - /kaniko/executor
+        --cache
+        --cleanup
         --context "${BUILD_CONTEXT}"
         --dockerfile "${DOCKERFILE}"
         --destination "${REGISTRY}/${REGISTRY_PROJECT}/${NAME}:${CI_COMMIT_SHORT_SHA}"
