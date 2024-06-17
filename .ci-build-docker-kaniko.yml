@@ -28,9 +28,10 @@ variables:
     DOCKERFILE: ${BUILD_CONTEXT}/Dockerfile
     HTTP_PROXY: ${REGISTRY_PUSH_HTTP_PROXY}
     HTTPS_PROXY: ${REGISTRY_PUSH_HTTP_PROXY}
-  script:
+  before_script:
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"$REGISTRY\":{\"auth\":\"$(echo -n ${REGISTRY_USER}:${REGISTRY_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
+  script:
     - /kaniko/executor
         --cache
         --cleanup
@@ -71,8 +72,6 @@ variables:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $REGISTRY_USER != null && $REGISTRY_PASSWORD != null
   script:
-    - mkdir -p /kaniko/.docker
-    - echo "{\"auths\":{\"$REGISTRY\":{\"auth\":\"$(echo -n ${REGISTRY_USER}:${REGISTRY_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
     - IMAGE_NAME=$(echo ${CI_JOB_NAME} | sed -e 's/:.*//')
     - /kaniko/executor
         --context "${BUILD_CONTEXT}"
@@ -88,8 +87,6 @@ variables:
   rules:
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $REGISTRY_USER != null && $REGISTRY_PASSWORD != null && $CI_COMMIT_REF_PROTECTED == "true"
   script:
-    - mkdir -p /kaniko/.docker
-    - echo "{\"auths\":{\"$REGISTRY\":{\"auth\":\"$(echo -n ${REGISTRY_USER}:${REGISTRY_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
     - IMAGE_NAME=$(echo ${CI_JOB_NAME} | sed -e 's/:.*//')
     - IMAGE_BRANCH=$(echo ${CI_COMMIT_BRANCH} | sed 's/[^a-zA-Z0-9]/-/g' | tr '[:upper:]' '[:lower:]')
     - /kaniko/executor
@@ -110,8 +107,6 @@ variables:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $REGISTRY_USER != null && $REGISTRY_PASSWORD != null && $CI_COMMIT_REF_PROTECTED == "true"
   script:
-    - mkdir -p /kaniko/.docker
-    - echo "{\"auths\":{\"$REGISTRY\":{\"auth\":\"$(echo -n ${REGISTRY_USER}:${REGISTRY_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
     - IMAGE_NAME=$(echo ${CI_JOB_NAME} | sed -e 's/:.*//')
     - /kaniko/executor
         --context "${BUILD_CONTEXT}"
