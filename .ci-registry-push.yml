@@ -43,6 +43,16 @@ variables:
   script:
     - crane push ${IMAGE_TAR} "${REGISTRY}/${REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
 
+.crane-image-registry-push-master-commit-only-docker-hub:
+  extends: .crane-image-registry-push-master-commit-only
+  variables:
+    REGISTRY: docker.io
+    REGISTRY_PROJECT: ${DOCKER_HUB_PROJECT}
+    REGISTRY_USER: ${DOCKER_HUB_USER}
+    REGISTRY_PASSWORD: ${DOCKER_HUB_TOKEN}
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $DOCKER_HUB_USER != null && $DOCKER_HUB_TOKEN != null
+
 .crane-image-registry-push-branch:
   extends: .crane-image-registry-push
   rules:
