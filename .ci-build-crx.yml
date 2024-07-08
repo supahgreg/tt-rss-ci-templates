@@ -17,6 +17,9 @@ stages:
     - npm install eslint eslint-formatter-gitlab
     - npx eslint --format gitlab ${CRX_ESLINT_PATHS}
     - npx crx3 -p "${CRX_PEM}" -o "${CI_JOB_NAME}.crx" "${CRX_SRC_DIR}"
+  cache:
+    paths:
+      - node_modules
   artifacts:
     when: always
     paths:
