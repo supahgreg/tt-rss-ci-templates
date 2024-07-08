@@ -30,6 +30,8 @@ stages:
 deploy:
   image: ${INFRA_IMAGE}
   stage: deploy
+  variables:
+    GIT_STRATEGY: none
   id_tokens:
     VAULT_ID_TOKEN:
       aud: https://gitlab.fakecake.org
