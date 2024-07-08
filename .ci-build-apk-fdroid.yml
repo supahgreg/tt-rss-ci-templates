@@ -81,6 +81,9 @@ create-release:
 publish-version-info:
   image: ${INFRA_IMAGE}
   stage: deploy
+  id_tokens:
+    VAULT_ID_TOKEN:
+      aud: https://gitlab.fakecake.org
   needs:
     - job: build-signed-apk
       artifacts: true
