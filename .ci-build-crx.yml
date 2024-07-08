@@ -31,8 +31,7 @@ deploy:
     VAULT_ID_TOKEN:
       aud: https://gitlab.fakecake.org
   rules:
-    - if: $CI_COMMIT_BRANCH && $CRX_DEPLOY_SSH_KEY != null
-    - if: $CRX_DEPLOY_SSH_KEY != null
+    - if: $CI_COMMIT_BRANCH && $CRX_DEPLOY_HOSTS != null
       when: manual
   script:
     - mkdir -p ~/.ssh
