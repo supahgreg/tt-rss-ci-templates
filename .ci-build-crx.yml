@@ -34,7 +34,7 @@ deploy:
     GIT_STRATEGY: none
   id_tokens:
     VAULT_ID_TOKEN:
-      aud: https://gitlab.fakecake.org
+      aud: https://${CI_SERVER_HOST}
   rules:
     - if: $CI_COMMIT_BRANCH && $CRX_DEPLOY_HOSTS != null
       when: manual
