@@ -20,6 +20,8 @@ ansible:lint:
   stage: lint
   script:
     - export VAULT_TOKEN="$(vault write -field=token auth/${VAULT_ROLE}/login role=${VAULT_ROLE} jwt=$VAULT_ID_TOKEN)"
+    - |
+      [ -z $VAULT_TOKEN ] && exit 1
     - vault kv get -field=ansible_vault secret/${VAULT_ROLE} > vault_password_file
     - \[ -e requirements.yml \] && ansible-galaxy install -fr requirements.yml
     - ansible-lint --offline playbooks
