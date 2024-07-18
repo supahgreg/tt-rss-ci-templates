@@ -16,6 +16,8 @@ variables:
       when: manual
       allow_failure: true
   script:
+    - sed -i.bak 's#registry.npmjs.org#nexus.fakecake.org/repository/npm#' package-lock.json
+    - npm config set registry https://nexus.fakecake.org/repository/npm
     - npm install
     - npm install eslint eslint-formatter-gitlab
     - npx eslint --format gitlab ${ESLINT_PATHS}
