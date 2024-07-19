@@ -1,6 +1,7 @@
 variables:
   KANIKO_REGISTRY_PROJECT: ${REGISTRY_PROJECT}
-  PROXY_REGISTRY: registry.fakecake.org/docker.io/
+  KANIKO_PROXY_REGISTRY: registry.fakecake.org/docker.io/
+  KANIKO_ALPINE_MIRROR: nexus.fakecake.org/repository
   KANIKO_REGISTRY: ${REGISTRY}
   KANIKO_REGISTRY_USER: ${REGISTRY_USER}
   KANIKO_REGISTRY_PASSWORD: ${REGISTRY_PASSWORD}
@@ -15,7 +16,8 @@ variables:
     --build-arg CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA}
     --build-arg CI_COMMIT_TIMESTAMP=${CI_COMMIT_TIMESTAMP}
     --build-arg CI_COMMIT_SHA=${CI_COMMIT_SHA}
-    --build-arg PROXY_REGISTRY=${PROXY_REGISTRY}
+    --build-arg PROXY_REGISTRY=${KANIKO_PROXY_REGISTRY}
+    --build-arg ALPINE_MIRROR=${KANIKO_ALPINE_MIRROR}
   IMAGE_TAR: image.tar
 
 .build-docker-kaniko:
