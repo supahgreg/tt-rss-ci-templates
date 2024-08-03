@@ -9,6 +9,7 @@ stages:
 build-debug-apk:
   image: ${ANDROID_IMAGE}
   stage: build
+  resource_group: $CI_PROJECT_NAMESPACE-$CI_PROJECT_NAME
   before_script:
     - >
       [ -d $ANDROID_HOME ] || exit 1
@@ -26,6 +27,7 @@ build-debug-apk:
 build-signed-apk:
   image: ${ANDROID_IMAGE}
   stage: build
+  resource_group: $CI_PROJECT_NAMESPACE-$CI_PROJECT_NAME
   rules:
     - if: $FDROID_KEYSTORE != null
   id_tokens:
