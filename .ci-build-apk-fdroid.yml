@@ -76,7 +76,7 @@ create-release:
   script:
     - echo $JOB_ID - $APK_NAME - $AAPT_versionName
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $FDROID_STORE_PASSWORD != null
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   release:
     name: 'Release for commit $CI_COMMIT_SHORT_SHA ($AAPT_versionName, version code $AAPT_versionCode)'
     description: '$CI_COMMIT_MESSAGE'
@@ -116,4 +116,4 @@ publish-version-info:
     - |
       scp -oStrictHostKeyChecking=no $AAPT_name.json ${APK_DEPLOY_HOST}:${APK_UPDATES_PATH}/$AAPT_name.json
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $FDROID_STORE_PASSWORD != null && $APK_DEPLOY_HOST != null
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $APK_DEPLOY_HOST != null
