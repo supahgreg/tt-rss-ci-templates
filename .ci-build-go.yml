@@ -1,0 +1,13 @@
+.build-go:
+  image: ${GO_BUILD_IMAGE}
+  stage: build
+  variables:
+    GOCACHE: "${CI_PROJECT_DIR}/.gocache/"
+    GOPROXY: https://nexus.fakecake.org/repository/go,direct
+  rules:
+    - if: $CI_COMMIT_BRANCH
+  script:
+    - go build -ldflags="-w -s"
+  cache:
+    paths:
+      - .gocache/
