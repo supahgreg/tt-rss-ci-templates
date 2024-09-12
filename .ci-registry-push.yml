@@ -34,7 +34,7 @@ variables:
     CRANE_REGISTRY_USER: ${CI_REGISTRY_USER}
     CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null && $CI_REGISTRY_PASSWORD != null
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != "" && $CI_REGISTRY_PASSWORD != ""
 
 .crane-image-registry-push-master-docker-hub:
   extends: .crane-image-registry-push-master
@@ -61,7 +61,7 @@ variables:
     CRANE_REGISTRY_USER: ${CI_REGISTRY_USER}
     CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null && $CI_REGISTRY_PASSWORD != null
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != "" && $CI_REGISTRY_PASSWORD != ""
 
 .crane-image-registry-push-master-commit-only-docker-hub:
   extends: .crane-image-registry-push-master-commit-only
@@ -89,7 +89,7 @@ variables:
     CRANE_REGISTRY_USER: ${CI_REGISTRY_USER}
     CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
   rules:
-    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true" && $CI_REGISTRY_USER != null && $CI_REGISTRY_PASSWORD != null
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true" && $CI_REGISTRY_USER != "" && $CI_REGISTRY_PASSWORD != ""
 
 .crane-image-registry-push-branch-docker-hub:
   extends: .crane-image-registry-push-branch
