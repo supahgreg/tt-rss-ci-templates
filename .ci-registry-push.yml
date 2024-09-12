@@ -21,7 +21,7 @@ variables:
 .crane-image-registry-push-master:
   extends: .crane-image-registry-push
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CRANE_REGISTRY_USER != null && $CRANE_REGISTRY_PASSWORD != null
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $REGISTRY_USER != null && $REGISTRY_PASSWORD != null
   script:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:latest"
@@ -34,7 +34,7 @@ variables:
     CRANE_REGISTRY_USER: ${CI_REGISTRY_USER}
     CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null && $CI_REGISTRY_PASSWORD != null
 
 .crane-image-registry-push-master-docker-hub:
   extends: .crane-image-registry-push-master
@@ -49,7 +49,7 @@ variables:
 .crane-image-registry-push-master-commit-only:
   extends: .crane-image-registry-push
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CRANE_REGISTRY_USER != null && $CRANE_REGISTRY_PASSWORD != null
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $REGISTRY_USER != null && $REGISTRY_PASSWORD != null
   script:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
 
@@ -61,7 +61,7 @@ variables:
     CRANE_REGISTRY_USER: ${CI_REGISTRY_USER}
     CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_REGISTRY_USER != null && $CI_REGISTRY_PASSWORD != null
 
 .crane-image-registry-push-master-commit-only-docker-hub:
   extends: .crane-image-registry-push-master-commit-only
@@ -76,7 +76,7 @@ variables:
 .crane-image-registry-push-branch:
   extends: .crane-image-registry-push
   rules:
-    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CRANE_REGISTRY_USER != null && $CRANE_REGISTRY_PASSWORD != null && $CI_COMMIT_REF_PROTECTED == "true"
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $REGISTRY_USER != null && $REGISTRY_PASSWORD != null && $CI_COMMIT_REF_PROTECTED == "true"
   script:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${IMAGE_BRANCH}"
@@ -89,7 +89,7 @@ variables:
     CRANE_REGISTRY_USER: ${CI_REGISTRY_USER}
     CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
   rules:
-    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true" && $CI_REGISTRY_USER != null && $CI_REGISTRY_PASSWORD != null
 
 .crane-image-registry-push-branch-docker-hub:
   extends: .crane-image-registry-push-branch
