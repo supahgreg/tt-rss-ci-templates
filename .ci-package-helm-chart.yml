@@ -9,6 +9,7 @@ package-and-push-chart:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $HELM_REGISTRY_USER != null && $HELM_PUSH_ENABLED
   script:
+    - echo .git >> .helmignore
     - helm registry login -u ${HELM_REGISTRY_USER} -p ${HELM_REGISTRY_PASSWORD} ${HELM_REGISTRY}
     - helm package .
     - helm push *.tgz oci://${HELM_REGISTRY}/${HELM_REGISTRY_PROJECT}
