@@ -11,6 +11,9 @@ build-debug-apk:
   stage: build
   resource_group: $CI_PROJECT_NAMESPACE-$CI_PROJECT_NAME
   rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_OPEN_MERGE_REQUESTS # don't add to branch pipeline if MR exists
+      when: never
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
   before_script:
     - >
