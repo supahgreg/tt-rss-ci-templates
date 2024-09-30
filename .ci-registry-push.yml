@@ -12,6 +12,7 @@ variables:
     if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
       DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}")
       echo signing image $DIGEST with cosign...
+      cosign login -u $CRANE_REGISTRY_USER -p $CRANE_REGISTRY_PASSWORD $CRANE_REGISTRY
       cosign sign \
         --key ${COSIGN_PRIVATE_KEY} \
         "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}@$DIGEST" --tlog-upload=false
