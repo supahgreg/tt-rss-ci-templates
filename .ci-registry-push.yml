@@ -7,18 +7,6 @@ variables:
   DOCKER_HUB_PROJECT: cthulhoo
   COSIGN_YES: "true"
 
-.cosign-sign-image: &cosign-sign
-  |
-    set -x
-    if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
-      DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}")
-      echo signing image $DIGEST with cosign...
-      cosign login -u $CRANE_REGISTRY_USER -p $CRANE_REGISTRY_PASSWORD $CRANE_REGISTRY
-      cosign sign \
-        --key ${COSIGN_PRIVATE_KEY} \
-        "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}@$DIGEST" --tlog-upload=false
-    fi
-
 .crane-image-registry-push:
   stage: push
   image:
@@ -30,7 +18,6 @@ variables:
     - crane auth login -u $CRANE_REGISTRY_USER -p $CRANE_REGISTRY_PASSWORD $CRANE_REGISTRY
   script:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}"
-    - *cosign-sign
 
 .crane-image-registry-push-master:
   extends: .crane-image-registry-push
@@ -39,7 +26,16 @@ variables:
   script:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:latest"
-    - *cosign-sign
+    - &cosign-sign
+      |
+      if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
+        DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${CI_COMMIT_SHORT_SHA}")
+        echo signing image $DIGEST with cosign...
+        cosign login -u $CRANE_REGISTRY_USER -p $CRANE_REGISTRY_PASSWORD $CRANE_REGISTRY
+        cosign sign \
+          --key ${COSIGN_PRIVATE_KEY} \
+          "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}@$DIGEST" --tlog-upload=false
+      fi
 
 .crane-image-registry-push-master-gitlab:
   extends: .crane-image-registry-push-master
