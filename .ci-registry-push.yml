@@ -7,16 +7,6 @@ variables:
   DOCKER_HUB_PROJECT: cthulhoo
   COSIGN_YES: "true"
 
-.cosign-sign-image: &cosign-sign
-  |
-    if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
-      DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}")
-      echo signing image $DIGEST with cosign...
-      cosign sign \
-        --key ${COSIGN_PRIVATE_KEY} \
-        "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}@$DIGEST" --tlog-upload=false
-    fi
-
 .crane-image-registry-push:
   stage: push
   image:
@@ -28,7 +18,14 @@ variables:
     - crane auth login -u $CRANE_REGISTRY_USER -p $CRANE_REGISTRY_PASSWORD $CRANE_REGISTRY
   script:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}"
-    - *cosign-sign
+    - |
+      if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
+        DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}")
+        echo signing image $DIGEST with cosign...
+        cosign sign \
+          --key ${COSIGN_PRIVATE_KEY} \
+          "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}@$DIGEST" --tlog-upload=false
+      fi
 
 .crane-image-registry-push-master:
   extends: .crane-image-registry-push
@@ -37,7 +34,14 @@ variables:
   script:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:latest"
-    - *cosign-sign
+    - |
+      if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
+        DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}")
+        echo signing image $DIGEST with cosign...
+        cosign sign \
+          --key ${COSIGN_PRIVATE_KEY} \
+          "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}@$DIGEST" --tlog-upload=false
+      fi
 
 .crane-image-registry-push-master-gitlab:
   extends: .crane-image-registry-push-master
@@ -48,7 +52,14 @@ variables:
     CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $REGISTRY_USER != null && $REGISTRY_PASSWORD != null
-    - *cosign-sign
+    - |
+      if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
+        DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}")
+        echo signing image $DIGEST with cosign...
+        cosign sign \
+          --key ${COSIGN_PRIVATE_KEY} \
+          "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}@$DIGEST" --tlog-upload=false
+      fi
 
 .crane-image-registry-push-master-docker-hub:
   extends: .crane-image-registry-push-master
@@ -59,7 +70,14 @@ variables:
     CRANE_REGISTRY_PASSWORD: ${DOCKER_HUB_TOKEN}
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $DOCKER_HUB_USER != null && $DOCKER_HUB_TOKEN != null
-    - *cosign-sign
+    - |
+      if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
+        DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}")
+        echo signing image $DIGEST with cosign...
+        cosign sign \
+          --key ${COSIGN_PRIVATE_KEY} \
+          "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}@$DIGEST" --tlog-upload=false
+      fi
 
 .crane-image-registry-push-master-commit-only:
   extends: .crane-image-registry-push
@@ -67,7 +85,14 @@ variables:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $REGISTRY_USER != null && $REGISTRY_PASSWORD != null
   script:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
-    - *cosign-sign
+    - |
+      if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
+        DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}")
+        echo signing image $DIGEST with cosign...
+        cosign sign \
+          --key ${COSIGN_PRIVATE_KEY} \
+          "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}@$DIGEST" --tlog-upload=false
+      fi
 
 .crane-image-registry-push-master-commit-only-gitlab:
   extends: .crane-image-registry-push-master-commit-only
@@ -78,7 +103,14 @@ variables:
     CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $REGISTRY_USER != null && $REGISTRY_PASSWORD != null
-    - *cosign-sign
+    - |
+      if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
+        DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}")
+        echo signing image $DIGEST with cosign...
+        cosign sign \
+          --key ${COSIGN_PRIVATE_KEY} \
+          "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}@$DIGEST" --tlog-upload=false
+      fi
 
 .crane-image-registry-push-master-commit-only-docker-hub:
   extends: .crane-image-registry-push-master-commit-only
@@ -89,7 +121,14 @@ variables:
     CRANE_REGISTRY_PASSWORD: ${DOCKER_HUB_TOKEN}
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $DOCKER_HUB_USER != null && $DOCKER_HUB_TOKEN != null
-    - *cosign-sign
+    - |
+      if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
+        DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}")
+        echo signing image $DIGEST with cosign...
+        cosign sign \
+          --key ${COSIGN_PRIVATE_KEY} \
+          "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${NAME}:${VERSION}@$DIGEST" --tlog-upload=false
+      fi
 
 .crane-image-registry-push-branch:
   extends: .crane-image-registry-push
