@@ -28,8 +28,17 @@ variables:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:latest"
     - |
       if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
-        sleep 10 # wait for trivy
-        DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}")
+        # wait for trivy...
+        for a in `seq 1 15`; do
+          echo attempt $a to get image digest...
+
+          DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}")
+
+          [ ! -z "$DIGEST" ] && break
+
+          sleep 5
+        done
+
         echo signing image $DIGEST with cosign...
         cosign login -u $CRANE_REGISTRY_USER -p $CRANE_REGISTRY_PASSWORD $CRANE_REGISTRY
         cosign sign \
@@ -68,8 +77,18 @@ variables:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
     - |
       if [ -e "${COSIGN_PRIVATE_KEY}" ]; then
-        sleep 10 # wait for trivy
-        DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}")
+
+        # wait for trivy...
+        for a in `seq 1 15`; do
+          echo attempt $a to get image digest...
+
+          DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}")
+
+          [ ! -z "$DIGEST" ] && break
+
+          sleep 5
+        done
+
         echo signing image $DIGEST with cosign...
         cosign login -u $CRANE_REGISTRY_USER -p $CRANE_REGISTRY_PASSWORD $CRANE_REGISTRY
         cosign sign \
