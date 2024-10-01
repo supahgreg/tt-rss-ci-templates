@@ -32,7 +32,7 @@ variables:
         for a in `seq 1 15`; do
           echo attempt $a to get image digest...
 
-          DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}")
+          DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}" || true)
 
           [ ! -z "$DIGEST" ] && break
 
@@ -82,7 +82,7 @@ variables:
         for a in `seq 1 15`; do
           echo attempt $a to get image digest...
 
-          DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}")
+          DIGEST=$(crane digest "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}" || true)
 
           [ ! -z "$DIGEST" ] && break
 
