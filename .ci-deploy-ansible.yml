@@ -49,11 +49,21 @@ install:check:
 dist-upgrade:
   extends: .ansible
   stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH
+      when: manual
+      exists:
+        - "playbooks/dist-upgrade.yml"
   variables:
     ANSIBLE_PLAYBOOK: dist-upgrade.yml
 
 dist-upgrade:check:
   extends: .ansible-check
   stage: check
+  rules:
+    - if: $CI_COMMIT_BRANCH
+      when: manual
+      exists:
+        - "playbooks/dist-upgrade.yml"
   variables:
     ANSIBLE_PLAYBOOK: dist-upgrade.yml
