@@ -1,0 +1,59 @@
+stages:
+  - lint
+  - check
+  - deploy
+
+.ansible:
+  image: ${INFRA_IMAGE}
+  id_tokens:
+    VAULT_ID_TOKEN:
+      aud: https://${CI_SERVER_HOST}
+  rules:
+    - if: $CI_COMMIT_BRANCH
+      when: manual
+  before_script:
+    - mkdir -p $HOME/.ssh
+    - |
+      cat > ~/.ssh/config << EOF
+      StrictHostKeyChecking no
+      User gitlab-ci
+      EOF
+    - git config --global --add url."https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/".insteadOf "git@${CI_SERVER_HOST}:"
+    - git clone git@${CI_SERVER_HOST}:git/ansible/roles.git ../../roles
+    - export VAULT_TOKEN="$(vault write -field=token auth/${VAULT_AUTH}/login role=${VAULT_ROLE} jwt=$VAULT_ID_TOKEN)"
+    - vault kv get -field=ssh_private_key secret/${VAULT_ROLE} > $HOME/.ssh/id_ed25519
+    - vault kv get -field=ansible_vault secret/${VAULT_ROLE} > $HOME/vault_password_file.sh
+    - chmod 0600 $HOME/.ssh/id_*
+  script:
+    - ansible-playbook --diff -e docker_compose_deploy_user=gitlab-ci playbooks/${ANSIBLE_PLAYBOOK} ${ANSIBLE_PLAYBOOK_ARGS}
+  needs:
+    - job: yaml:lint
+
+.ansible-check:
+  extends: .ansible
+  script:
+    - ansible-playbook --diff --check -e docker_compose_deploy_user=gitlab-ci playbooks/${ANSIBLE_PLAYBOOK} ${ANSIBLE_PLAYBOOK_ARGS}
+
+install:
+  extends: .ansible
+  stage: deploy
+  variables:
+    ANSIBLE_PLAYBOOK: install.yml
+
+install:check:
+  extends: .ansible-check
+  stage: check
+  variables:
+    ANSIBLE_PLAYBOOK: install.yml
+
+dist-upgrade:
+  extends: .ansible
+  stage: deploy
+  variables:
+    ANSIBLE_PLAYBOOK: dist-upgrade.yml
+
+dist-upgrade:check:
+  extends: .ansible-check
+  stage: check
+  variables:
+    ANSIBLE_PLAYBOOK: dist-upgrade.yml
