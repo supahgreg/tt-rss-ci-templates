@@ -24,7 +24,7 @@ ansible:lint:
     - git config --global --add url."https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/".insteadOf "git@${CI_SERVER_HOST}:"
     - git clone git@${CI_SERVER_HOST}:git/ansible/roles.git ../../roles
     - \[ -e requirements.yml \] && ansible-galaxy install -fr requirements.yml
-    - ansible-lint --offline playbooks
+    - ansible-lint --offline --config .ansible-lint inventory
 
 yaml:lint:
   image: ${INFRA_IMAGE}
