@@ -3,6 +3,7 @@ variables:
   HELM_RELEASE: "undefined"
   HELM_VALUES: "undefined"
   HELM_ARGS: ""
+  FF_SCRIPT_SECTIONS: "true"
 
 .deploy-helm-chart:
   stage: publish

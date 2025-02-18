@@ -2,6 +2,11 @@ variables:
   ESLINT_PATHS: js
   PHPUNIT_ARGS: ""
   ESLINT_CODE_QUALITY_REPORT: gl-codequality.json
+  FF_SCRIPT_SECTIONS: "true"
+  FF_USE_FASTZIP: "true"
+  ARTIFACT_COMPRESSION_LEVEL: fast
+  CACHE_COMPRESSION_LEVEL: fast
+  TRANSFER_METER_FREQUENCY: 5s
 
 .eslint:
   image:

@@ -1,3 +1,6 @@
+variables:
+  FF_SCRIPT_SECTIONS: "true"
+
 stages:
   - lint
   - check
