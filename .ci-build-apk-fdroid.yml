@@ -107,12 +107,6 @@ publish-version-info:
       artifacts: true
     - job: create-release
   script:
-    - mkdir -p ~/.ssh
-    - export VAULT_TOKEN="$(vault write -field=token auth/${VAULT_AUTH}/login role=${VAULT_ROLE} jwt=$VAULT_ID_TOKEN)"
-    - |
-      [ -z $VAULT_TOKEN ] && exit 1
-    - vault kv get -field=ssh_private_key secret/${VAULT_ROLE} > $HOME/.ssh/id_ed25519
-    - chmod 0600 ~/.ssh/id_ed25519
     - |
       tee $AAPT_name.json << EOF
       {
@@ -123,7 +117,20 @@ publish-version-info:
         "url": "https://${CI_SERVER_HOST}/${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}/-/releases"
       }
       EOF
+    - mkdir -p ~/.config/rclone
     - |
-      scp -oStrictHostKeyChecking=no $AAPT_name.json ${APK_DEPLOY_HOST}:${APK_UPDATES_PATH}/$AAPT_name.json
+      cat >> ~/.config/rclone/rclone.conf <<EOF
+      [minio]
+      type = s3
+      provider = Other
+      access_key_id = ${APK_VERSION_INFO_USER}
+      secret_access_key = ${APK_VERSION_INFO_PASSWORD}
+      region = other-v2-signature
+      endpoint = ${APK_VERSION_INFO_HOST}
+      location_constraint = us-east-1
+      acl = private
+      EOF
+    - |
+      rclone copy $AAPT_name.json minio:${APK_VERSION_INFO_BUCKET}/ --s3-no-check-bucket
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $APK_DEPLOY_HOST != null
