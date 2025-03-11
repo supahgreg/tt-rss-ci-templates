@@ -133,4 +133,4 @@ publish-version-info:
     - |
       rclone copy $AAPT_name.json minio:${APK_VERSION_INFO_BUCKET}/ --s3-no-check-bucket
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $APK_DEPLOY_HOST != null
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $APK_VERSION_INFO_HOST != null
