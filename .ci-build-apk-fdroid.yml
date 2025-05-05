@@ -46,7 +46,7 @@ build-signed-apk:
   cache: *android_cache
   script:
     - base64 -d < ${FDROID_KEYSTORE} > /fdroid.jks
-    - bash ./gradlew --no-daemon assembleFdroid
+    - bash ./gradlew --no-daemon assembleSigned
         -PFDROID_STORE_FILE=/fdroid.jks
         -PFDROID_STORE_PASSWORD=${FDROID_STORE_PASSWORD}
         -PFDROID_KEY_ALIAS=fdroid
