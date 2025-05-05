@@ -41,7 +41,7 @@ build-signed-apk:
   stage: build
   resource_group: $CI_PROJECT_NAMESPACE-$CI_PROJECT_NAME
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $FDROID_KEY_PASSWORD != null && $FDROID_STORE_PASSWORD != null
+    - if: $CI_COMMIT_BRANCH && $FDROID_KEY_PASSWORD != null && $FDROID_STORE_PASSWORD != null
   before_script: *android_before_script
   cache: *android_cache
   script:
