@@ -47,10 +47,10 @@ build-signed-apk:
   script:
     - base64 -d < ${FDROID_KEYSTORE} > /fdroid.jks
     - bash ./gradlew --no-daemon assembleSigned
-        -PFDROID_STORE_FILE=/fdroid.jks
-        -PFDROID_STORE_PASSWORD=${FDROID_STORE_PASSWORD}
-        -PFDROID_KEY_ALIAS=fdroid
-        -PFDROID_KEY_PASSWORD=${FDROID_KEY_PASSWORD}
+        -PSIGNING_STORE_FILE=/fdroid.jks
+        -PSIGNING_STORE_PASSWORD=${FDROID_STORE_PASSWORD}
+        -PSIGNING_KEY_ALIAS=fdroid
+        -PSIGNING_KEY_PASSWORD=${FDROID_KEY_PASSWORD}
   after_script:
     - find ${CI_PROJECT_DIR} -type f -name '*.apk' -exec cp {} ${CI_PROJECT_DIR} \;
     - APK_NAME=$(ls *.apk | head -1)
