@@ -79,4 +79,3 @@ create-release:
       links:
         - name: "$APK_NAME"
           url: "https://${CI_SERVER_HOST}/${CI_PROJECT_NAMESPACE}/${CI_PROJECT_NAME}/-/jobs/$JOB_ID/artifacts/raw/$APK_NAME"
-
