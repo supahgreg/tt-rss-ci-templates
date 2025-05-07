@@ -75,9 +75,9 @@ create-release:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   release:
-    name: 'Release for commit $CI_COMMIT_SHORT_SHA ($AAPT_versionName, version code $AAPT_versionCode)'
+    name: 'Release $AAPT_versionName for commit $CI_COMMIT_SHORT_SHA (version code $AAPT_versionCode)'
     description: '$CI_COMMIT_MESSAGE'
-    tag_name: '$CI_COMMIT_SHORT_SHA'
+    tag_name: '$AAPT_versionName'
     assets:
       links:
         - name: "$APK_NAME"
