@@ -32,6 +32,7 @@ build-debug-apk:
       dotenv: job.env
     paths:
       - ${CI_PROJECT_DIR}/*.apk
+      - ${CI_PROJECT_DIR}/apksigner_report.txt
 
 build-signed-apk:
   image: ${ANDROID_IMAGE}
@@ -53,7 +54,7 @@ build-signed-apk:
     - APK_NAME=$(ls *.apk | head -1)
     - echo apk name $APK_NAME
     - APKSIGNER=$(find /opt -name apksigner | tail -1)
-    - apksigner verify --print-certs $APK_NAME
+    - $APKSIGNER verify --print-certs $APK_NAME | tee apksigner_report.txt
     - echo "APK_NAME=$APK_NAME" >> job.env
     - echo "JOB_ID=$CI_JOB_ID" >> job.env
     - aapt dump badging $APK_NAME | egrep '^package:' | tr ' ' '\n' | grep = | while read P; do echo AAPT_$P; done | tr -d "'" >> job.env
