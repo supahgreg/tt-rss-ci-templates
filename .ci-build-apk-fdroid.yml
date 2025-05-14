@@ -71,7 +71,7 @@ build-signed-branch-apk:
   cache: *android_cache
   script:
     - base64 -d < ${FDROID_KEYSTORE} > /fdroid.jks
-    - bash ./gradlew --no-daemon assembleSignedBranch
+    - bash ./gradlew --no-daemon assembleBranch
         -PSIGNING_STORE_FILE=/fdroid.jks
         -PSIGNING_STORE_PASSWORD=${FDROID_STORE_PASSWORD}
         -PSIGNING_KEY_ALIAS=fdroid
