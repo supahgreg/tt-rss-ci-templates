@@ -39,7 +39,7 @@ build-signed-apk:
   stage: build
   resource_group: $CI_PROJECT_NAMESPACE-$CI_PROJECT_NAME
   rules:
-    - if: $CI_COMMIT_BRANCH && $FDROID_KEY_PASSWORD != null && $FDROID_STORE_PASSWORD != null
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $FDROID_KEY_PASSWORD != null && $FDROID_STORE_PASSWORD != null
   before_script: *android_before_script
   cache: *android_cache
   script:
@@ -49,7 +49,7 @@ build-signed-apk:
         -PSIGNING_STORE_PASSWORD=${FDROID_STORE_PASSWORD}
         -PSIGNING_KEY_ALIAS=fdroid
         -PSIGNING_KEY_PASSWORD=${FDROID_KEY_PASSWORD}
-  after_script:
+  after_script: &android_after_script
     - find ${CI_PROJECT_DIR} -type f -name '*.apk' -exec cp {} ${CI_PROJECT_DIR} \;
     - APK_NAME=$(ls *.apk | head -1)
     - echo apk name $APK_NAME
@@ -59,6 +59,24 @@ build-signed-apk:
     - echo "JOB_ID=$CI_JOB_ID" >> job.env
     - aapt dump badging $APK_NAME | egrep '^package:' | tr ' ' '\n' | grep = | while read P; do echo AAPT_$P; done | tr -d "'" >> job.env
     - cat job.env
+  artifacts: *android_artifacts
+
+build-signed-branch-apk:
+  image: ${ANDROID_IMAGE}
+  stage: build
+  resource_group: $CI_PROJECT_NAMESPACE-$CI_PROJECT_NAME
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $FDROID_KEY_PASSWORD != null && $FDROID_STORE_PASSWORD != null
+  before_script: *android_before_script
+  cache: *android_cache
+  script:
+    - base64 -d < ${FDROID_KEYSTORE} > /fdroid.jks
+    - bash ./gradlew --no-daemon assembleSignedBranch
+        -PSIGNING_STORE_FILE=/fdroid.jks
+        -PSIGNING_STORE_PASSWORD=${FDROID_STORE_PASSWORD}
+        -PSIGNING_KEY_ALIAS=fdroid
+        -PSIGNING_KEY_PASSWORD=${FDROID_KEY_PASSWORD}
+  after_script: *android_after_script
   artifacts: *android_artifacts
 
 create-release:
