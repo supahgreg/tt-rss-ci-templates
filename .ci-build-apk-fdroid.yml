@@ -27,12 +27,9 @@ build-debug-apk:
   script:
     - bash ./gradlew --no-daemon assembleDebug
     - find ${CI_PROJECT_DIR} -type f -name '*.apk' -exec cp {} ${CI_PROJECT_DIR} \;
-  artifacts: &android_artifacts
-    reports:
-      dotenv: job.env
+  artifacts:
     paths:
       - ${CI_PROJECT_DIR}/*.apk
-      - ${CI_PROJECT_DIR}/apksigner_report.txt
 
 build-signed-apk:
   image: ${ANDROID_IMAGE}
@@ -59,7 +56,12 @@ build-signed-apk:
     - echo "JOB_ID=$CI_JOB_ID" >> job.env
     - aapt dump badging $APK_NAME | egrep '^package:' | tr ' ' '\n' | grep = | while read P; do echo AAPT_$P; done | tr -d "'" >> job.env
     - cat job.env
-  artifacts: *android_artifacts
+  artifacts: &android_artifacts
+    reports:
+      dotenv: job.env
+    paths:
+      - ${CI_PROJECT_DIR}/*.apk
+      - ${CI_PROJECT_DIR}/apksigner_report.txt
 
 build-signed-branch-apk:
   image: ${ANDROID_IMAGE}
