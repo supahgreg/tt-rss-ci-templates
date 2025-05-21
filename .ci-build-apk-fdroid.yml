@@ -25,7 +25,7 @@ build-debug-apk:
       - ${CI_PROJECT_DIR}/.gradle/wrapper
       - ${CI_PROJECT_DIR}/.gradle/caches
   script:
-    - bash ./gradlew --no-daemon assembleDebug
+    - bash ./gradlew --no-daemon check assembleDebug
     - find ${CI_PROJECT_DIR} -type f -name '*.apk' -exec cp {} ${CI_PROJECT_DIR} \;
   artifacts:
     paths:
@@ -41,7 +41,7 @@ build-signed-apk:
   cache: *android_cache
   script:
     - base64 -d < ${FDROID_KEYSTORE} > /fdroid.jks
-    - bash ./gradlew --no-daemon assembleSigned
+    - bash ./gradlew --no-daemon check assembleSigned
         -PSIGNING_STORE_FILE=/fdroid.jks
         -PSIGNING_STORE_PASSWORD=${FDROID_STORE_PASSWORD}
         -PSIGNING_KEY_ALIAS=fdroid
@@ -73,7 +73,7 @@ build-signed-branch-apk:
   cache: *android_cache
   script:
     - base64 -d < ${FDROID_KEYSTORE} > /fdroid.jks
-    - bash ./gradlew --no-daemon assembleBranch
+    - bash ./gradlew --no-daemon check assembleBranch
         -PSIGNING_STORE_FILE=/fdroid.jks
         -PSIGNING_STORE_PASSWORD=${FDROID_STORE_PASSWORD}
         -PSIGNING_KEY_ALIAS=fdroid
