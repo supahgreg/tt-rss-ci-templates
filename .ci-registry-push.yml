@@ -72,7 +72,7 @@ variables:
 .crane-image-registry-push-master-commit-only:
   extends: .crane-image-registry-push
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CRANE_REGISTRY_PASSWORD != null
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
     - |
@@ -119,7 +119,7 @@ variables:
 .crane-image-registry-push-branch:
   extends: .crane-image-registry-push
   rules:
-    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CRANE_REGISTRY_PASSWORD != null
+    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
   script:
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
     - crane push ${IMAGE_TAR} "${CRANE_REGISTRY}/${CRANE_REGISTRY_PROJECT}/${IMAGE_NAME}:${IMAGE_BRANCH}"
@@ -143,3 +143,13 @@ variables:
     CRANE_REGISTRY_PASSWORD: ${DOCKER_HUB_TOKEN}
   rules:
     - if: $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $DOCKER_HUB_USER != null && $DOCKER_HUB_TOKEN != null && $CI_COMMIT_REF_PROTECTED == "true"
+
+.crane-image-registry-push-commit-only-gitlab:
+  extends: .crane-image-registry-push-master-commit-only
+  variables:
+    CRANE_REGISTRY: ${CI_REGISTRY}
+    CRANE_REGISTRY_PROJECT: ${CI_PROJECT_PATH}
+    CRANE_REGISTRY_USER: ${CI_REGISTRY_USER}
+    CRANE_REGISTRY_PASSWORD: ${CI_REGISTRY_PASSWORD}
+  rules:
+    - if: $CI_COMMIT_BRANCH
