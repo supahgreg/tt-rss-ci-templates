@@ -30,7 +30,7 @@ variables:
       codequality: gl-codequality.json
   cache:
     paths:
-      - ${CI_PROJECT_DIR}/node_modules"
+      - "${CI_PROJECT_DIR}/node_modules"
 
 .phpstan:
   image:
