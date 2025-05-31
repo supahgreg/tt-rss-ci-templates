@@ -47,7 +47,7 @@ variables:
     paths:
       - ${CI_PROJECT_DIR}/.phpstan-tmp
   script:
-    - php83 -d memory_limit=-1 ./vendor/bin/phpstan --memory-limit=2G --error-format=gitlab > phpstan-report.json || (cat phpstan-report.json && exit 1)
+    - php84 -d memory_limit=-1 ./vendor/bin/phpstan --memory-limit=2G --error-format=gitlab > phpstan-report.json || (cat phpstan-report.json && exit 1)
   artifacts:
     when: always
     reports:
@@ -85,7 +85,7 @@ variables:
       when: manual
       allow_failure: true
   script:
-    - php83 ./vendor/bin/phpunit ${PHPUNIT_ARGS} --do-not-cache-result --log-junit phpunit-report.xml --coverage-cobertura phpunit-coverage.xml --coverage-text --colors=never
+    - php84 ./vendor/bin/phpunit ${PHPUNIT_ARGS} --do-not-cache-result --log-junit phpunit-report.xml --coverage-cobertura phpunit-coverage.xml --coverage-text --colors=never
   artifacts:
     when: always
     reports:
