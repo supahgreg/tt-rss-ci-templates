@@ -30,6 +30,8 @@ build-debug-apk:
   artifacts:
     paths:
       - ${CI_PROJECT_DIR}/*.apk
+      - ${CI_PROJECT_DIR}/build/reports/lint-results-debug.html
+      - ${CI_PROJECT_DIR}/build/reports/problems/problems-report.html
 
 build-signed-apk:
   image: ${ANDROID_IMAGE}
@@ -62,6 +64,8 @@ build-signed-apk:
     paths:
       - ${CI_PROJECT_DIR}/*.apk
       - ${CI_PROJECT_DIR}/apksigner_report.txt
+      - ${CI_PROJECT_DIR}/build/reports/lint-results-debug.html
+      - ${CI_PROJECT_DIR}/build/reports/problems/problems-report.html
 
 build-signed-branch-apk:
   image: ${ANDROID_IMAGE}
