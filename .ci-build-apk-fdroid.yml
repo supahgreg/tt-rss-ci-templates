@@ -20,10 +20,6 @@ build-debug-apk:
   before_script: &android_before_script
     - >
       [ -d $ANDROID_HOME ] || exit 1
-  cache: &android_cache
-    paths:
-      - ${CI_PROJECT_DIR}/.gradle/wrapper
-      - ${CI_PROJECT_DIR}/.gradle/caches
   script:
     - bash ./gradlew --no-daemon check assembleDebug
     - find ${CI_PROJECT_DIR} -type f -name '*.apk' -exec cp {} ${CI_PROJECT_DIR} \;
@@ -40,7 +36,6 @@ build-signed-apk:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $FDROID_KEY_PASSWORD != null && $FDROID_STORE_PASSWORD != null
   before_script: *android_before_script
-  cache: *android_cache
   script:
     - base64 -d < ${FDROID_KEYSTORE} > /fdroid.jks
     - bash ./gradlew --no-daemon check assembleSigned
@@ -74,7 +69,6 @@ build-signed-branch-apk:
   rules:
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $FDROID_KEY_PASSWORD != null && $FDROID_STORE_PASSWORD != null
   before_script: *android_before_script
-  cache: *android_cache
   script:
     - base64 -d < ${FDROID_KEYSTORE} > /fdroid.jks
     - bash ./gradlew --no-daemon check assembleBranch
